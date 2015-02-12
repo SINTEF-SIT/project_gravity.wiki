@@ -1,4 +1,4 @@
-Our architecture allows for multiple devices to send data to sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithm and expand the SensorLocations and SensorDevices that are implemented.
+Our architecture allows for multiple devices to send their sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithm and expand the SensorLocations and SensorDevices that are implemented.
 
 ## SensorSession
 
