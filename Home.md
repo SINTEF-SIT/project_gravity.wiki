@@ -5,6 +5,7 @@ The main goal of the project is to make a fall detection system using an Android
 
 ## Content
 **[Connect a sensor](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor)**
+**[Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)**
 
 
 
