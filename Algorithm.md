@@ -19,5 +19,5 @@ To use the algorithm for the watch, you call the patternRecogition method and yo
 ###Formula
 Fall Index:
 \begin{equation}
-FI_i = \sqrt{\sum_{k=x,y,z} \sum_{i-j}^i ((A_k)_i - (A_k)_{i-1})^2}
+FI_i = \sqrt{\sum_{k=x,y,z} \sum_{i-j}^i ((A_k)\_i - (A_k)_{i-1})^2}
 \end{equation}
