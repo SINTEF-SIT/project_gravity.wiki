@@ -14,6 +14,7 @@ The method PhoneAlgorithm() in AlgorithmMain takes input as a list of accelerati
 Basic total acceleration:
    \begin{equation}
    \mid A_T\mid = \sqrt{\mid A_x \mid^2+\mid A_y \mid^2+\mid A_z \mid^2}
+
 Vertical acceleration:
    \begin{equation}
    \mid A_v \mid = \mid A_x sin \Theta _z + A_y sin \Theta _y - A_z cos \Theta _y \cdot cos \Theta _z \mid
