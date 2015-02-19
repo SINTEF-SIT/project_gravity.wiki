@@ -1,10 +1,22 @@
 #Algorithms
+The algorithm is threshold based and calculates based on the data we receive from the gyroscope and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
 
 ##Phone algorithm
-###How it works
-###Usage
-###Formulas
+The phone algorithm receives input data as lists of all the readings from the accelerometer and the gyroscope.
 
+###How it works
+The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical. If that is over a given threshold, the algorithm checks if you are lying vertical and it calls the watch algorithm.
+
+###Usage
+The method PhoneAlgorithm() in AlgorithmMain takes input as a list of acceleration data and a list gyroscope data. That is the main method for the algorithm because the phone is the main part of our algorithm. To calculate values and compare them PhoneAlgorithm() calls different methods from the class AlgorithmPhone.
+
+###Formulas
+Basic total acceleration:
+   \begin{equation}
+   \mid A_T\mid = \sqrt{\mid A_x \mid^2+\mid A_y \mid^2+\mid A_z \mid^2}
+Vertical acceleration:
+   \begin{equation}
+   \mid A_v \mid = \mid A_x sin \Theta _z + A_y sin \Theta _y - A_z cos \Theta _y \cdot cos \Theta _z \mid
 
 ##Watch algorithm
 ###How it works
