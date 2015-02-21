@@ -8,7 +8,31 @@ The phone algorithm receives input data as lists of all the readings from the ac
 The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical. If that is over a given threshold, the algorithm checks if you are lying vertical and it calls the watch algorithm.
 
 ###Usage
-The method PhoneAlgorithm() in AlgorithmMain takes input as a list of acceleration data and a list gyroscope data. That is the main method for the algorithm because the phone is the main part of our algorithm. To calculate values and compare them PhoneAlgorithm() calls different methods from the class AlgorithmPhone.
+The method phoneAlgorithm() in AlgorithmMain takes input as a list of acceleration data and a list gyroscope data. That is the main method for the algorithm because the phone is the main part of our algorithm. To calculate values and compare them PhoneAlgorithm() calls different methods from the class AlgorithmPhone.
+
+    calculateAccelerations(double x, double y, double tetaY, double z, double tetaZ);
+
+Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns a boolean value of whether the values of the two formulas are over the threshold.
+
+    angleOfPhone(double priorAngle, double postAngle);
+
+Takes in the angle before and after the fall, and returns true if the phone is horizontal compared to before, to indicate if the person is laying down now. It returns a boolean value
+
+    verticalComparedToTotal(double vertical, double total);
+
+Takes in the vertical and total acceleration, and returns the ratio between the vertical and the total acceleration as a double value.
+
+    accelerationTotal(double x, double y, double z);
+
+Takes in the acceleration in the x, y and z axis and returns the total acceleration as a double value.
+
+    verticalAcceleration(double x, double y, double tetaY, double z, double tetaZ);
+
+Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value.
+
+These methods does only check one reading at a time, so if you are checking data for more than one point, you have to set it up in a loop.
+
+    
 
 ###Formulas
 Basic total acceleration:
@@ -27,6 +51,15 @@ The algorithm gets a list of values for the acceleration of the clock in all dir
 To use the algorithm for the watch, you call the patternRecogition method and you need to input a list of acceleration data from the [SensorData](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor), like this:
 
     patternRecognition(List<AccelerometerData> sensors);
+
+The other methods that make this algorithm is two versions of fallIndex(...):
+
+`fallIndex(List<AccelerometerData> sensors);`
+
+`fallIndex(List<AccelerometerData> sensors, int numberOfCalculations);`
+
+You give them a list of acceleration data from the watch, where the list consist of elements with X, Y and Z values for the acceleration. The "numberOfCalculations" in the second one is for the number of readings you are going to check, the least amount should be 20 for a reliable result, the first one checks all the data you give it. The methods give back a double value that is checked against the thresholds in "patternRecognition".
+
 
 
 ###Formula
