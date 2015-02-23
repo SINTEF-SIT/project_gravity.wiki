@@ -10,11 +10,11 @@ The phone algorithm calculates total acceleration in all directions and vertical
 ###Usage
 The method phoneAlgorithm() in AlgorithmMain takes input as a list of acceleration data and a list gyroscope data. That is the main method for the algorithm because the phone is the main part of our algorithm. To calculate values and compare them PhoneAlgorithm() calls different methods from the class AlgorithmPhone.
 
-    calculateAccelerations(double x, double y, double tetaY, double z, double tetaZ);
+    isFall(double x, double y, double tetaY, double z, double tetaZ);
 
 Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns a boolean value of whether the values of the two formulas are over the threshold.
 
-    angleOfPhone(double priorAngle, double postAngle);
+    isPhoneVertical(double priorAngle, double postAngle);
 
 Takes in the angle before and after the fall, and returns true if the phone is horizontal compared to before, to indicate if the person is laying down now. It returns a boolean value
 
