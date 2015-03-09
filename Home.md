@@ -8,5 +8,8 @@ The main goal of the project is to make a fall detection system using an Android
 
 **[Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)**
 
+**[Watch](https://github.com/iverasp/project_gravity/wiki/Watch)**
+
+
 
 
