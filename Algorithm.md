@@ -64,9 +64,9 @@ You give them a list of acceleration data from the watch, where the list consist
 
 The FallIndexValues consist of a constructor and two getter-methods. The constructor sets up the values fallData (double) and startIndex (int). fallData is the value of the fall that is measured against the thresholds, while the startIndex is the starting point of the stillPattern-method. the getters are:
 
-'getStartIndex()'
+`getStartIndex()`
 
-'getFallData()'
+`getFallData()`
 
 Used to get the values where they are needed in the patternRecognition-method.
 
