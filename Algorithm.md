@@ -51,16 +51,24 @@ The algorithm gets a list of values for the acceleration of the clock in all dir
 To use the algorithm for the watch, you call the patternRecogition method and you need to input a list of acceleration data from the [SensorData](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor), like this:
 
     patternRecognition(List<AccelerometerData> sensors);
-
-The other methods that make this algorithm is two versions of fallIndex(...):
-
-`fallIndex(List<AccelerometerData> sensors);`
-
-`fallIndex(List<AccelerometerData> sensors, int numberOfCalculations);`
-
-You give them a list of acceleration data from the watch, where the list consist of elements with X, Y and Z values for the acceleration. The "numberOfCalculations" in the second one is for the number of readings you are going to check, the least amount should be 20 for a reliable result, the first one checks all the data you give it. The methods give back a double value that is checked against the thresholds in "patternRecognition".
+It returns a boolean value, and the list should have atleast 50 elements to get a good and consistent result.
 
 
+The other methods that make this algorithm is fallIndex(...) and stillPattern:
+
+`fallIndex(List<AccelerometerData> sensors, int startList);`
+
+`stillPattern(List<AccelerometerData> sensors, int startList);`
+
+You give them a list of acceleration data from the watch, where the list consist of elements with X, Y and Z values for the acceleration. The "startList" parameter indicates where to start in the list, it is allways 0 in the "fallIndex" method, while it is the point where the fall is detected + 10 in the "stillPattern" method. This is to not just check the fall again right after it was registered, and only check the readings after the fall was finnished. These two methods return a FallIndexValues-object that is described below. Both methods are private, and is used to determine if there was a fall in the "patternRecognition" method, by checking the acceleration values against the thresholds.
+
+The FallIndexValues consist of a constructor and two getter-methods. The constructor sets up the values fallData (double) and startIndex (int). fallData is the value of the fall that is measured against the thresholds, while the startIndex is the starting point of the stillPattern-method. the getters are:
+
+'getStartIndex()'
+
+'getFallData()'
+
+Used to get the values where they are needed in the patternRecognition-method.
 
 ###Formula
 Fall Index:
