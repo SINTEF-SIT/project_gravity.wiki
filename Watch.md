@@ -26,15 +26,14 @@ The communication consists of both Messages and Data Items.
 
 The following messages are used to control the remote events on the phone or watch
 
-__START_MEASUREMENT:__ Triggers the watch to start collecting sensor events
-
-    STOP_MEASUREMENT: Trigger the watch to stop collecting sensor events
-    MODE_PULL: Sets the watch to only send sensor events when asked for it
-    MODE_PUSH: Sets the watch to continuously send sensor events
-    START_PUSH: Used in conjuncture with MODE_PUSH and triggers the watch to send its sensor event buffer
-    START_ALARM: Starts the alarm view on the watch
-    STOP_ALARM: Stops the alarm on the phone and watch
-    ALARM_PROGRESS: Updates the progress of the countdown for the alarm. Used to synchronize the progress of the countdown with the one on the phone
+_START_MEASUREMENT:_ Triggers the watch to start collecting sensor events
+_STOP_MEASUREMENT_: Trigger the watch to stop collecting sensor events
+_MODE_PULL:_ Sets the watch to only send sensor events when asked for it
+_MODE_PUSH:_ Sets the watch to continuously send sensor events
+_START_PUSH:_ Used in conjuncture with MODE_PUSH and triggers the watch to send its sensor event buffer
+_START_ALARM:_ Starts the alarm view on the watch
+_STOP_ALARM:_ Stops the alarm on the phone and watch
+_ALARM_PROGRESS:_ Updates the progress of the countdown for the alarm. Used to synchronize the progress of the countdown with the one on the phone
 
 #### Testing modes
 
