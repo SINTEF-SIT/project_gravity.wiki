@@ -26,7 +26,8 @@ The communication consists of both Messages and Data Items.
 
 The following messages are used to control the remote events on the phone or watch
 
-    START_MEASUREMENT: Triggers the watch to start collecting sensor events
+__START_MEASUREMENT:__ Triggers the watch to start collecting sensor events
+
     STOP_MEASUREMENT: Trigger the watch to stop collecting sensor events
     MODE_PULL: Sets the watch to only send sensor events when asked for it
     MODE_PUSH: Sets the watch to continuously send sensor events
