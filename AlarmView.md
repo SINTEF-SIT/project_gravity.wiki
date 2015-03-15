@@ -1,3 +1,5 @@
+## AlarmView usage
+
 We've created a simple custom View that incorporates an Alarm Timer and click events handler.
 If you wish to add this view to your Activity, all you have to do is create a new AlarmView instance using:
 
