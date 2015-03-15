@@ -12,5 +12,6 @@ The main goal of the project is to make a fall detection system using an Android
 
 **[AlarmView](https://github.com/iverasp/project_gravity/wiki/AlarmView)**
 
+**[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)**
 
 
