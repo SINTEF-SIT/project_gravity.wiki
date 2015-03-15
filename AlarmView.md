@@ -14,7 +14,16 @@ Once you have created the AlarmView, you can add it to the Activity using
 
     setContentView(alarmView);
 
-StopListener
-startAlarm();
-stopAlarm();
-setAlarmProgress(int progress);
+There are three main methods for operating the alarm view. You have to call the methods yourself, and the meanings are self explanatory:
+
+    alarmView.startAlarm();
+    alarmView.stopAlarm();
+    alarmView.setAlarmProgress(int progress);
+
+You can also add a custom listener, called StopListener
+
+    alarmView.setOnStopListener(new StopListener() {
+        public void onStop() {
+            // STOP WHAT YOU WANT
+        }
+    });
