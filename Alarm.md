@@ -1,0 +1,5 @@
+## What happens when a fall is detected?
+
+Whenever a fall is detected by the algorithm, an EventType.FALL_DETECTED is posted to the EventBus. Any part of the app can respond to this in whatever maner desired. Our implementation uses a Service that is always listening for these kind of event objects. Inside the mobile module, there's a class called MainService. This class does the listening. In it's onEvent method, it listens for EventType.FALL_DETECTED. 
+
+We have made the system so that when a fall is detected, the user is allowed to turn off the alarm within 60 seconds. After the 60 seconds, a caretaker and a next of kin will be notified. Because of this functionality, once the service receives a fall detected, it starts the MainActivity, so that the user can see the timer inside the application. A notification will also be made, where the user can quickly see the remaining time before an alarm is sent. The watch will also launch the application, and allow the user to turn the alarm off, right from it's wrist.
