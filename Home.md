@@ -9,6 +9,29 @@ The application is developed for Android 4.4+. It is divided into 4 different mo
 
 ![Module dependencies](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/module_dependencies.png)
 
+## Mobile module:
+
+This module includes all Android related code to build the phone application. It consists of three Activities, namely MainActivity, AdvancedActivity, wizard/WizardMain and one Service, MainService. (See AndroidManifest.xml)
+
+### WizardMain
+
+The WizardMain activity will open when the user starts the application for the first time. This wizard will help the user understand the concept and how the application works. It uses a ViewPager to show different Fragments as pages. 
+The fragment system used is customised for our wizard. We've created an abstract class called WizardTemplate which does some boilerplate code for us. Each of the wizard fragments needs to extend WizardTemplate and implement it's own init method.
+
+    public abstract void init();
+
+When you have extended WizardTemplate and added logic inside the init() function. You create the fragment using the method found in WizardTemplate called newInstance:
+
+    protected static <T extends WizardTemplate> T newInstance(Class<T> clazz, int resId, int position);
+
+As some of the pages are only designed in XML and does not need any additional logic, we've created a Fragment called WizardXMLOnly which only needs the resource of a XML layout. It's instantiated in this manner:
+
+    Fragment fragment = WizardXMLOnly.newInstance(WizardXMLOnly.class, R.layout.YOUR_XML_FILE_NAME, position);
+
+### MainService
+
+
+
 ## Content
 **[Connect a sensor](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor)**
 
@@ -19,4 +42,3 @@ The application is developed for Android 4.4+. It is divided into 4 different mo
 **[AlarmView](https://github.com/iverasp/project_gravity/wiki/AlarmView)**
 
 **[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)**
-
