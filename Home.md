@@ -30,9 +30,13 @@ As some of the pages are only designed in XML and does not need any additional l
 
 ### MainService
 
+This service is always running (and is automatically stared by the phone when restarted - Not implemented yet). It creates a persistent notification with a small icon and the simple text "Detecting".
+
+See **[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)** for more information on how the Service starts the alarm when a fall is detected.
 
 
-## Content
+
+## All uContent
 **[Connect a sensor](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor)**
 
 **[Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)**
@@ -41,4 +45,3 @@ As some of the pages are only designed in XML and does not need any additional l
 
 **[AlarmView](https://github.com/iverasp/project_gravity/wiki/AlarmView)**
 
-**[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)**
