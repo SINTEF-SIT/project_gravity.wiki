@@ -1,1 +1,1 @@
-Link to github repository for the json-receiver-server
+Link to github repository for the json-receiver-server: https://github.com/OleHalvor/Json-Receive-Save
