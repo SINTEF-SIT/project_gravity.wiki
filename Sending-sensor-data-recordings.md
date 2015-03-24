@@ -1,6 +1,6 @@
 A simple java server has been developed to receive sensor data. This is used for gathering and analyzing data from fall testing.
 
-It is currently stored in a seperate repository: https://github.com/OleHalvor/GravityServer
+The server is currently stored in a seperate repository: https://github.com/OleHalvor/GravityServer
 
 Server workflow:
 1. listen on a given port
