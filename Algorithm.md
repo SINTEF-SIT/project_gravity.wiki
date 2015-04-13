@@ -1,3 +1,15 @@
+#Algorithm structure
+The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(SensorAlgorithmPack pack). The algorithms is called in the onEvent method in the AlgorithmMain class when a package is received. 
+
+##How to add algorithms
+Add the algorithm class in the enum AlgorithmsToChoose. To add an enum called all you would write it like this:
+'All(new PatternRecognitionPhone(), new PatternRecognitionWatch());'
+new PatternRecognitionPhone() and new PatternRecognitionWatch() are the algorithms that will run if you choose the All enum in onEvent(). 
+
+To choose which algorithm to run, you have to set the algorithmChoice object in onEvent() to the enum corresponding to the algorithm(s) you wish to run.
+If you wish to run all algorithms you would for example write it like this:
+'AlgorithmsToChoose algorithmChoice = AlgorithmsToChoose.All;'
+
 #Algorithms
 The algorithm is threshold based and calculates based on the data we receive from the magnetic field, rotation vector and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
 
