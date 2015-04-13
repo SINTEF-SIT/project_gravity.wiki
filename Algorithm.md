@@ -81,11 +81,13 @@ The algorithm gets a list of values for the acceleration of the watch in all dir
 
 ###Usage
 To use the algorithm for the watch, you call the isFall method and you need to input a SensorAlgorithmPack, which consist of sensor data, like this:
-'isFall(SensorAlgorithmPack pack);'
+
+    isFall(SensorAlgorithmPack pack);
 
 isFall unpacks the data, and sends them into the patternRecognition method like this:
 
     patternRecognition(List<AccelerometerData> sensors);
+
 It returns a boolean value, and the list should have atleast 50 elements to get a good and consistent result.
 
 
@@ -119,10 +121,13 @@ You call the isFall(SensorAlgorithmPack pack) method to use the algorithm, and i
 'isFall(SensorAlgorithmPack pack)'
 
 isFall unpacks the SensorAlgorithmPack into a list of sensor data and calls the method thresholdAlgorithmWatch method, like this:
+
 'thresholdAlgorithmWatch(List<LinearAccelerationData> sensors);'
 
 The only other method in the threshold algorithm class is the 
+
 'fallIndex(List<LinearAccelerationData> sensors, int startList);'
+
 method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
 
 ##Formula
