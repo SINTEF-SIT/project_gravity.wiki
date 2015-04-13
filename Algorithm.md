@@ -60,12 +60,15 @@ This calculates from after the impact algorithm and at least 20 measurements aft
 	postImpactPattern(accelerometerData, index+iterations);
 
 
-##Watch algorithm
+##Watch pattern recognition algorithm
 ###How it works
-The algorithm gets a list of values for the acceleration of the clock in all directions in a span of atleast 20 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
+The algorithm gets a list of values for the acceleration of the watch in all directions in a span of atleast 50 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
 
 ###Usage
-To use the algorithm for the watch, you call the patternRecogition method and you need to input a list of acceleration data from the [SensorData](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor), like this:
+To use the algorithm for the watch, you call the isFall method and you need to input a SensorAlgorithmPack, which consist of sensor data, like this:
+'isFall(SensorAlgorithmPack pack);'
+
+isFall unpacks the data, and sends them into the patternRecognition method like this:
 
     patternRecognition(List<AccelerometerData> sensors);
 It returns a boolean value, and the list should have atleast 50 elements to get a good and consistent result.
@@ -77,7 +80,7 @@ The other methods that make this algorithm is fallIndex(...) and stillPattern:
 
 `stillPattern(List<AccelerometerData> sensors, int startList);`
 
-You give them a list of acceleration data from the watch, where the list consist of elements with X, Y and Z values for the acceleration. The "startList" parameter indicates where to start in the list, it is allways 0 in the "fallIndex" method, while it is the point where the fall is detected + 10 in the "stillPattern" method. This is to not just check the fall again right after it was registered, and only check the readings after the fall was finnished. The fallIndex-method returns a FallIndexValues-object that is described below, while the stillPattern-method returns a double. Both methods are private, and is used to determine if there was a fall in the "patternRecognition" method, by checking the acceleration values against the thresholds.
+You give them a list of acceleration data from the watch, where the list consist of elements with X, Y and Z values for the acceleration. The "startList" parameter indicates where to start in the list, it is allways 1 in the "fallIndex" method, while it is the point where the fall is detected + 10 in the "stillPattern" method. This is to not just check the fall again right after it was registered, and only check the readings after the fall was finnished. The fallIndex-method returns a FallIndexValues-object that is described below, while the stillPattern-method returns a double. Both methods are private, and is used to determine if there was a fall in the "patternRecognition" method, by checking the acceleration values against the thresholds.
 
 The FallIndexValues consist of a constructor and two getter-methods. The constructor sets up the values fallData (double) and startIndex (int). fallData is the value of the fall that is measured against the thresholds, while the startIndex is the starting point of the stillPattern-method. The constructor:
 
@@ -91,7 +94,23 @@ Takes in the double fallData and the int startIndex, and assigns them to the pri
 
 Used to get the values where they are needed in the patternRecognition-method.
 
-###Formula
+##Watch threshold algorithm
+###How it works
+The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
+
+###Usage
+You call the isFall(SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
+
+'isFall(SensorAlgorithmPack pack)'
+
+isFall unpacks the SensorAlgorithmPack into a list of sensor data and calls the method thresholdAlgorithmWatch method, like this:
+'thresholdAlgorithmWatch(List<LinearAccelerationData> sensors);'
+
+The only other method in the threshold algorithm class is the 
+'fallIndex(List<LinearAccelerationData> sensors, int startList);'
+method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
+
+##Formula
 Fall Index:
 \begin{equation}
 FI_i = \sqrt{\sum_{k=x,y,z} \sum_{i-j}^i ((A_k)\_i - (A_k)_{i-1})^2}
