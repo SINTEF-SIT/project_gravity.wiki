@@ -2,10 +2,10 @@
 The algorithm is threshold based and calculates based on the data we receive from the magnetic field, rotation vector and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
 
 ##Phone threshold algorithm
-The phone algorithm receives input data as lists of all the readings from the accelerometer and the gyroscope.
+The phone algorithm receives input data as a SensorAlgorithmPack and begins by unpacking it.
 
 ###How it works
-The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical. If that is over a given threshold, the algorithm checks if you are lying vertical and it calls the watch algorithm.
+The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical.
 
 ###Usage
     isFall(double x, double y, double tetaY, double z, double tetaZ);
