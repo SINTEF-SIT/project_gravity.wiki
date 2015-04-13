@@ -1,5 +1,5 @@
 #Algorithms
-The algorithm is threshold based and calculates based on the data we receive from the gyroscope and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
+The algorithm is threshold based and calculates based on the data we receive from the magnetic field, rotation vector and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
 
 ##Phone threshold algorithm
 The phone algorithm receives input data as lists of all the readings from the accelerometer and the gyroscope.
