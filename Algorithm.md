@@ -44,6 +44,22 @@ Vertical acceleration:
    \mid A_v \mid = \mid A_x sin \Theta _z + A_y sin \Theta _y - A_z cos \Theta _y \cdot cos \Theta _z \mid
 
 ##Phone Pattern recognition
+The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
+The pattern recognition starts by finding the global maxima and the three phases are divided based on that point.
+###Pre impact
+This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not. It this is true, it indicates a sudden increase in acceleration which might indicate a fall.
+
+	preImpactPattern(accelerometerData, index, iterations,maxAcceleration);
+
+###Impact
+This is from the maxima and a few measurements after. It checks whether there has been a decrease in acceleration from the maxima within a few measurements. If this is true, it indicates a sudden decrease in acceleration after the maxima. That would happen if you fall.
+
+	impactPattern(accelerometerData, index, iterations,maxAcceleration);
+
+###Post fall
+This calculates from after the impact algorithm and at least 20 measurements after it. It calculates the average acceleration after the impact has occured. If you have been victim to a serious fall you would probably lie fairly still afterwards which means your average acceleration the next second would be low. However, if you are walking or running you will have a high average acceleration the second after the impact.
+
+	postImpactPattern(accelerometerData, index+iterations);
 
 
 ##Watch algorithm
