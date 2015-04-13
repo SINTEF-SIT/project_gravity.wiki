@@ -8,8 +8,6 @@ The phone algorithm receives input data as lists of all the readings from the ac
 The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical. If that is over a given threshold, the algorithm checks if you are lying vertical and it calls the watch algorithm.
 
 ###Usage
-The method phoneAlgorithm() in AlgorithmMain takes input as a list of acceleration data and a list gyroscope data. That is the main method for the algorithm because the phone is the main part of our algorithm. To calculate values and compare them PhoneAlgorithm() calls different methods from the class AlgorithmPhone.
-
     isFall(double x, double y, double tetaY, double z, double tetaZ);
 
 Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns a boolean value of whether the values of the two formulas are over the threshold.
