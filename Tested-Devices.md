@@ -5,6 +5,7 @@ Phones Tested
 | ------------- |:-------------:| -----:|
 | [Samsung Galaxy S3](http://en.wikipedia.org/wiki/Samsung_Galaxy_S_III) | | |
 | [Samsung Galaxy Note 3 ?](http://en.wikipedia.org/wiki/Samsung_Galaxy_Note_3)| | |
+| | | |
 
 
 Watches Tested
