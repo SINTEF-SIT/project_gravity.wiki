@@ -1,5 +1,5 @@
 #Algorithm structure
-The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(SensorAlgorithmPack pack). The algorithms is called in the onEvent method in the AlgorithmMain class when a package is received. 
+The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(SensorAlgorithmPack pack). The algorithms are called in the onEvent method in the AlgorithmMain class when a package is received. 
 
 ##How to add algorithms
 Add the algorithm class in the enum AlgorithmsToChoose. To add an enum called all you would write it like this:
