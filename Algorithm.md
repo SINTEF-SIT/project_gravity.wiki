@@ -75,6 +75,26 @@ This calculates from after the impact algorithm and at least 20 measurements aft
 	postImpactPattern(accelerometerData, index+iterations);
 
 
+
+##Watch threshold algorithm
+###How it works
+The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
+
+###Usage
+You call the isFall(SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
+
+    isFall(SensorAlgorithmPack pack);
+
+isFall unpacks the SensorAlgorithmPack into a list of sensor data and calls the method thresholdAlgorithmWatch method, like this:
+
+    thresholdAlgorithmWatch(List<LinearAccelerationData> sensors);
+
+The only other method in the threshold algorithm class is the 
+
+    fallIndex(List<LinearAccelerationData> sensors, int startList);
+
+method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
+
 ##Watch pattern recognition algorithm
 ###How it works
 The algorithm gets a list of values for the acceleration of the watch in all directions in a span of atleast 50 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
@@ -110,25 +130,6 @@ Takes in the double fallData and the int startIndex, and assigns them to the pri
 `getFallData()`
 
 Used to get the values where they are needed in the patternRecognition-method.
-
-##Watch threshold algorithm
-###How it works
-The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
-
-###Usage
-You call the isFall(SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
-
-    isFall(SensorAlgorithmPack pack);
-
-isFall unpacks the SensorAlgorithmPack into a list of sensor data and calls the method thresholdAlgorithmWatch method, like this:
-
-    thresholdAlgorithmWatch(List<LinearAccelerationData> sensors);
-
-The only other method in the threshold algorithm class is the 
-
-    fallIndex(List<LinearAccelerationData> sensors, int startList);
-
-method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
 
 ##Formula
 Fall Index:
