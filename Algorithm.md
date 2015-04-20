@@ -1,5 +1,5 @@
 #Algorithm structure
-The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(SensorAlgorithmPack pack). The algorithms are called in the onEvent method in the AlgorithmMain class when a package is received. 
+The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(long id, SensorAlgorithmPack pack). The id is the current time in milliseconds and the pack is a collection of sensor data the algorithm is going to work with. The algorithms are called in the onEvent method in the AlgorithmMain class when a package is received. 
 
 ##How to add algorithms
 Add the algorithm class in the enum AlgorithmsToChoose. To add an enum called all you would write it like this:
@@ -15,6 +15,22 @@ If you wish to run all algorithms you would for example write it like this:
 
 #Algorithms
 The algorithm is threshold based and calculates based on the data we receive from the magnetic field, rotation vector and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
+
+##Thresholds
+
+###Phone
+Total acceleration = 11
+Vertical acceleration = 9
+verical/total = 0.5
+
+Pre impact = 1.5
+impact = 1.5
+post imapct = 6
+
+###Watch
+Impact = 30
+Fall duration = 170
+Post-impact = 20
 
 ##Phone threshold algorithm
 The phone algorithm receives input data as a SensorAlgorithmPack and begins by unpacking it.
@@ -81,9 +97,9 @@ This calculates from after the impact algorithm and at least 20 measurements aft
 The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
 
 ###Usage
-You call the isFall(SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
+You call the isFall(long id, SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
 
-    isFall(SensorAlgorithmPack pack);
+    isFall(long id, SensorAlgorithmPack pack);
 
 isFall unpacks the SensorAlgorithmPack into a list of sensor data and calls the method thresholdAlgorithmWatch method, like this:
 
@@ -100,9 +116,9 @@ method, which takes in the accelerometer data and starting position in the list,
 The algorithm gets a list of values for the acceleration of the watch in all directions in a span of atleast 50 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
 
 ###Usage
-To use the algorithm for the watch, you call the isFall method and you need to input a SensorAlgorithmPack, which consist of sensor data, like this:
+To use the algorithm for the watch, you call the isFall method and you need to input an ID as a long and a SensorAlgorithmPack, which consist of sensor data, like this:
 
-    isFall(SensorAlgorithmPack pack);
+    isFall(long id, SensorAlgorithmPack pack);
 
 isFall unpacks the data, and sends them into the patternRecognition method like this:
 
