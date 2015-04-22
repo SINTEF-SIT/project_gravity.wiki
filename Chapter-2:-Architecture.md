@@ -256,6 +256,6 @@ Sensor data is not delivered consistently from the Android framework on the HTC 
 
 ### 2.3.2 Package system
 
-### [2.3.3 Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)**
+### [2.3.3 Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)
 
 ## 2.4 Resources
