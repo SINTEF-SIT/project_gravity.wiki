@@ -9,7 +9,7 @@ The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3
 
 ## [4 Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Testing)
 
-## [5 Expansion possibilities]((https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Expansion_posibilites))
+## [5 Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Expansion_posibilites)
 
 ## [6 Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-6:-Libraries)
 
