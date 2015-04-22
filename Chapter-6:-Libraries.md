@@ -6,18 +6,18 @@ It's an open source library that allows the application to have a single event c
 
 #### CircularFifoBuffer
 
-(Apache Commons CircularFifoBuffer)[https://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/buffer/CircularFifoBuffer.html]
+[Apache Commons CircularFifoBuffer](https://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/buffer/CircularFifoBuffer.html)
 
 Utilized by the wear app to keep recorded sensor events locally (typically 3 seconds worth of sensor events).
 
 #### AChartEngine
 
-(achartengine.org/)[http://www.achartengine.org/]
+[achartengine.org/](http://www.achartengine.org/)
 
 Used for generating graphs of sensor events in the app on the phone.
 
 #### Google Play Services
 
-(Google Play Service)[http://developer.android.com/google/play-services/setup.html]
+[Google Play Service](http://developer.android.com/google/play-services/setup.html)
 
 Used for Bluetooth communication between the phone and watch.
