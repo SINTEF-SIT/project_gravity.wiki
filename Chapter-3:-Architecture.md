@@ -1,5 +1,3 @@
-# 3 Architecture
-
 The application is divided into 4 different modules: mobile, watch, controller, and resources. This diagram shows the dependencies:
 
 ![Module dependencies](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/module_dependencies.png)
