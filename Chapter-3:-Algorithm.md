@@ -25,19 +25,21 @@ The algorithm is threshold based and calculates based on the data we receive fro
 
 #### 3.2.1.1 Phone
 
-Total acceleration = 11
-Vertical acceleration = 9
-verical/total = 0.5
+Threshold based
+* Total acceleration = 11
+* Vertical acceleration = 9
+* verical/total = 0.5
 
-Pre impact = 1.5
-impact = 1.5
-post imapct = 6
+Pattern recognition
+* Pre impact = 1.5
+* impact = 1.5
+* post imapct = 6
 
 #### 3.2.1.2 Watch
 
-Impact = 30
-Fall duration = 170
-Post-impact = 20
+* Impact = 30
+* Fall duration = 170
+* Post-impact = 20
 
 ### 3.2.2 Phone threshold algorithm
 
