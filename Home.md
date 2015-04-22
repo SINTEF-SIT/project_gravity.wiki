@@ -55,7 +55,7 @@ As some of the pages are only designed in XML and does not need any additional l
 #### 3.2.1 Connection
 
 #### 3.2.2 AlarmView
-[See 3.1.2.1 AlarmView in mobile module](./#3.1.2.1-AlarmView)
+[See 3.1.2.1 AlarmView in mobile module](#3.1.2.1-AlarmView)
 
 #### 3.2.3 Sensor handling (Push/Pull/Buffer)
 
