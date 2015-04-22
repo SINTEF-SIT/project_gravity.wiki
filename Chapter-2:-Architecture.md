@@ -58,7 +58,7 @@ We have some constants that handles the time aspect of the alarm:
 
 The user is allowed to turn off the alarm within 60 seconds. After the 60 seconds, a caretaker and a next of kin will be notified. In our current implementation, only the next of kin is contacted, calling the person with speaker turned on. This code is found in AlarmFragment.
 
-#### 2.1.1.4 Broader sensor support for devices
+#### 2.1.1.4 Broader Sensor Support for Devices
 
 The service also creates a [WakeLock](http://developer.android.com/reference/android/os/PowerManager.WakeLock.html) that will force the device to stay on at the level that was requested when the wake lock was created. The service then listens for Intent.ACTION_SCREEN_OFF (events created by the Android system each time the screen has turned off), and restarts the phones sensor manager. This has been proven helpful on a few devices, including the Samsung Galaxy Note 3. See ["Getting Android Sensor Events While The Screen is Off"](http://nosemaj.org/android-persistent-sensors) for more information.
 
@@ -250,13 +250,10 @@ In short, the controller module does the following:
 For the longer version, read on.
 
 ### 2.3.1 Sensor System
-Sensor data is not delivered consistently from the Android framework on the HTC One m8 while the screen is turned off. We were able to create a successful hack that restarts the sensor manager when the screen is  turned off. This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
-
-#### 2.3.1.1 Connect a sensor
 
 Our architecture allows for multiple devices to send their sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithm and expand the SensorLocations and SensorDevices that are implemented.
 
-#### 2.3.1.1.1 SensorSession
+#### 2.3.1.1 SensorSession
 
 First, you need to create a SensorSession. A SensorSession object is composed of four components:
 * Unique id : String
@@ -331,7 +328,7 @@ for now only these sensor locations are accepted by our algorithm:
     SensorLocation.LEFT_PANT_POCKET
     SensorLocation.RIGHT_PANT_POCKET
 
-#### 2.3.1.1.2 SensorData
+#### 2.3.1.2 SensorData
 
 Once you have created a session, you are ready to create and send sensor data. A SensorData object is composed of three components:
 * Sensor session: SensorSession
@@ -359,6 +356,10 @@ These are very helpful to use, as they are more practical when used in the fall 
     EventBus.getDefault().post(sensordata);
 
 Once you send this data, the algorithm will begin to use it to detect a fall. Make sure you have a good frequency sending data, but anything over 100Hz is not necessary.
+
+#### 2.3.1.3 Limitations in Android
+
+We have had some trouble receiving data at the requested rate from the android framework. This issue was most evident when the screen was turned off. Especially on the HTC One m8, sensor data frequency dropped to 3 readings per second when the screen was turned off. It's not something to work with in regards to fall detection. Please check the sensor frequency on the device you are developing on. You can simply do this by going to Controller.java class and change DBG_RATE to true. We were able to create a successful hack that restarts the sensor manager when the screen is turned off. [see 2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)  This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
 
 ### 2.3.2 Package system
 
