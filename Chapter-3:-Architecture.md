@@ -231,7 +231,7 @@ The watch will send its buffer each time it receives a message defined by __Clie
 
 The buffer used with pull mode is an [Apache Commons CircularFifoBuffer](https://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/buffer/CircularFifoBuffer.html). The buffer is of set size and should be tuned to work with the needs of the algorithm. As of now it is set to contain approximately three seconds worth of sensor events.
 
-### 3.2.4 Battery
+### 3.2.7 Battery
 
 As discussed above the battery consumption should decrease if the app is used with the pull mode instead of the push mode.
 
