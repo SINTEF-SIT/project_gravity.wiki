@@ -4,18 +4,18 @@ The application is divided into 4 different modules: mobile, watch, controller, 
 
 As you can see in the diagram above, both the phone and the watch have access to the same classes, but for the watch, it's main advantage is mainly the Constants and POJO's classes. In that way, we get a standardised sensor data system for both the phone and watch
 
-### 3.1 Mobile
+## 3.1 Mobile
 
 This module includes all Android related code to build the phone application. It consists of three Activities, namely MainActivity, AdvancedActivity, and WizardMain, and two android Services, MainService and WearDataReceiver. (See AndroidManifest.xml for more details). All components pertaining to the phone application will be discussed in this chapter. We'll start with the MainService class.
 
-#### 3.1.1 MainService
+### 3.1.1 MainService
 
 This service is automatically stared at boot and is always running, therefore it is the part of the application that connects everything together. The service listens for falls detected, handles the core logic of alarm states and notifications. 
 
-##### 3.1.1.1 Notification
+#### 3.1.1.1 Notification
 The default notification is a persistent notification with a small icon and the simple text "Detecting". Once a fall i detected, the notification text changes to "Waiting to send alarm…" and a progress line is added to show the remaining time before an alarm is sent. The user can click on the notification in this state, which will start the application and allow the user to turn the alarm off. The notification text will also change if the alarm has been sent or cancelled, but will always return to it's default state after 5 seconds. 
 
-##### 3.1.1.2 Notification/Alarm States
+#### 3.1.1.2 Notification/Alarm States
 The following image, represents the different alarm states that the application is in.
 
 ![State](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/state.png)
@@ -27,7 +27,7 @@ In the MainService class you can find the following enum that represents the dif
         PENDING, TIMER_RUNNING, TIMER_CANCELLED, ALARM_SENT,
     }
 
-##### 3.1.1.3 Fall Detection Response
+#### 3.1.1.3 Fall Detection Response
 
 Whenever a fall is detected by the algorithm, an EventType.FALL_DETECTED is posted to the EventBus. Any part of the app can respond to this event in the way they want, but at this point in the implementation, only the MainService explicitly listens for that EventType. When the service receives an EventType.FALL_DETECTED, it changes state, as seen in the state diagram, which in turn updates the notification and starts the alarm logic. A new EventType.START_ALARM is posted to the EventBus, which notifies mobile and wear components that handles the alarm views.
 
@@ -58,19 +58,19 @@ We have some constants that handles the time aspect of the alarm:
 
 The user is allowed to turn off the alarm within 60 seconds. After the 60 seconds, a caretaker and a next of kin will be notified. In our current implementation, only the next of kin is contacted, calling the person with speaker turned on. This code is found in AlarmFragment.
 
-##### 3.1.1.4 Broader sensor support for devices
+#### 3.1.1.4 Broader sensor support for devices
 
 The service also creates a [WakeLock](http://developer.android.com/reference/android/os/PowerManager.WakeLock.html) that will force the device to stay on at the level that was requested when the wake lock was created. The service then listens for Intent.ACTION_SCREEN_OFF (events created by the Android system each time the screen has turned off), and restarts the phones sensor manager. This has been proven helpful on a few devices, including the Samsung Galaxy Note 3. See ["Getting Android Sensor Events While The Screen is Off"](http://nosemaj.org/android-persistent-sensors) for more information.
 
-##### 3.1.1.5 BootReceiver
+#### 3.1.1.5 BootReceiver
 
 This is not part of the service, but it starts the service when it receives an Intent with action: "android.intent.action.BOOT_COMPLETED". (See AndroidManifest.xml in the mobile module)
 
-#### 3.1.2 MainActivity
+### 3.1.2 MainActivity
 
 This is the main activity for the application, hence the name. It is the activity that is visible in the phones application drawer. It will only show the AlarmFragments content, though the layout will vary if you are in "Advanced Mode".
 
-##### 3.1.2.1 AlarmFragment
+#### 3.1.2.1 AlarmFragment
 
 The AlarmFragment is the only content that should be visible to the end user in our current implementation. The idea is that the user never actually uses the application, other than in case of a fall. These are the two states that the user sees, either no alarm, or an alarm is about to go off:
 
@@ -79,7 +79,7 @@ The AlarmFragment is the only content that should be visible to the end user in 
 
 For future development, we think that  some sort of history or an activity log would greatly benefit the user. The user would then be able to see when alarms has gone off, an if the next of kin or caretaker has been notified or are on their way to help.
 
-##### 3.1.2.2 AlarmView
+#### 3.1.2.2 AlarmView
 
 We've created a simple custom View that incorporates an Alarm Timer and handles click events. The default colors used in our implementation have been selected with color blindness in mind.
 If you wish to add this view to your Activity, all you have to do is create a new AlarmView instance using:
@@ -120,7 +120,7 @@ the second is called AlarmListener:
         }
     });
 
-##### 3.1.2.3 Enabling Advanced Mode
+#### 3.1.2.3 Enabling Advanced Mode
 
 You can enable Advanced Mode by clicking on the background **7 times in a row**. (This is the same way as other unlocking methods used by Google.) You enter the Advanced menu or disable Advanced Mode by clicking on the on the overflow menu in the top right corner, and choosing the desired action.
 
@@ -129,7 +129,7 @@ You can enable Advanced Mode by clicking on the background **7 times in a row**.
 
 [See 3.1.4 Advanced Mode for more details](#314-advanced-mode)
 
-#### 3.1.3 Wizard
+### 3.1.3 Wizard
 
 The WizardMain activity will open when the user starts the application for the first time. This wizard will help the user understand the concept and how the application works. It uses a ViewPager to show different Fragments as pages. 
 The fragment system used is customised for our wizard. We've created an abstract class called WizardTemplate which does some boilerplate code for us. Each of the wizard fragments needs to extend WizardTemplate and implement it's own init method.
@@ -144,27 +144,27 @@ As some of the pages are only designed in XML and does not need any additional l
 
     Fragment fragment = WizardXMLOnly.newInstance(WizardXMLOnly.class, R.layout.YOUR_XML_FILE_NAME, position);
 
-#### 3.1.4 Advanced Mode
+### 3.1.4 Advanced Mode
 
 In Advanced Mode you're able to debug many things like, the retrieval of sensor data, change algorithms, change thresholds, record sensor data, turn alarm on or off, and force start the alarm. This mode has been very useful in both testing and developing the application. 
 
-##### 3.1.4.1 Graph
+#### 3.1.4.1 Graph
 
 All connected sensors will be shown in the graph with their SensorSession id. More on the sensor system in 3.3.1. You can zoom in, zoom out and reset zoom.
 
-##### 3.1.4.2 Thresholds
+#### 3.1.4.2 Thresholds
 
 In this view you can change the algorithm used for fall detection. You can change thresholds for the different parts of the algorithm as well.
 
 For future development, there should be a better system to include these algorithms and thresholds in this menu. Only the relevant thresholds should be shown to the selected algorithm. Much of the current implementation is hard coded, which is not good code.
 
-##### [3.1.4.3 Recording and Record History](https://github.com/iverasp/project_gravity/wiki/3.1.4.3-Recording)
+#### [3.1.4.3 Recording and Record History](https://github.com/iverasp/project_gravity/wiki/3.1.4.3-Recording)
 
-### 3.2 Wear
+## 3.2 Wear
 
 The watch application is simple in that it does not interact that much with the user, does not run any algorithm and does not communicate with anything but the phone.
 
-### The lifecycle of the app
+### 3.2.1 The lifecycle of the watch application
 
 The app installs itself as a service and runs in the background where it does the following procedures:
 
@@ -175,18 +175,16 @@ The app installs itself as a service and runs in the background where it does th
     - The countdown is synchronized with the phone
     - If the user presses the button on the phone the view is discarded
 
-#### Sensor event buffer
+### 3.2.2 Connection
 
-The app continuously records sensor events in a circular FIFO buffer (Apache Commons CircularFifoBuffer). The buffer is of a set size that accommodates the needs of the algorithm on the phone.
+The connection between the phone and the watch utilizes the Bluetooth Low Energy (BLE) stack and the appropriate Android API functions.
 
-#### Bluetooth communication
-
-The communication consists of both Messages and Data Items.
+The communication consists of both Messages and Data Items. __DataItem__ is used to encapsulate sensor events when sending them from the watch to the phone. For other communication needs (starting and stopping the alarm, changing modes etc) simple [messages](https://developer.android.com/reference/com/google/android/gms/wearable/MessageApi.html) are used.
 
 - Messages are used for starting and stopping events such as the alarm and triggering the watch to send its buffer to the phone.
 - Data Items are used to encapsulate and send the buffer
 
-##### Defined messages
+### 3.2.3 Defined messages
 
 The following messages are used to control the remote events on the phone or watch
 
@@ -199,30 +197,25 @@ The following messages are used to control the remote events on the phone or wat
 - _STOP_ALARM:_ Stops the alarm on the phone and watch
 - _ALARM_PROGRESS:_ Updates the progress of the countdown for the alarm. Used to synchronize the progress of the countdown with the one on the phone
 
-#### Testing modes
 
-The app is designed to primarily store the sensor events in a buffer and only send them when the phone says it needs them. However, for testing purposes, the app is also able to continuously send the sensor events without interaction with the phone.
+### 3.2.4 Testing modes
 
-#### 3.2.1 Connection
+The app is designed to primarily store the sensor events in a buffer and only send them when the phone says it needs them. However, for testing purposes and shortage of time, the watch is now sending sensor event data continuously without interaction with the phone.
 
-The connection between the phone and the watch utilizes the Bluetooth Low Energy (BLE) stack and the appropriate Android API functions.
+### 3.2.5 AlarmView
+[See 3.1.2.2 AlarmView in mobile module](#3122-alarmview)
 
-__DataItem__ is used to encapsulate sensor events when sending them from the watch to the phone. For other communication needs (starting and stopping the alarm, changing modes etc) simple [messages](https://developer.android.com/reference/com/google/android/gms/wearable/MessageApi.html) are used.
+### 3.2.6 Sensor handling
 
-#### 3.2.2 AlarmView
-[See 3.1.2.1 AlarmView in mobile module](#3121-alarmview)
+The wear app has two modes of operation, Push or Pull.
 
-#### 3.2.3 Sensor handling (Push/Pull/Buffer)
-
-The wear app has two modes of operation: push or pull.
-
-##### Push mode
+#### 3.2.6.1 Push mode
 
 In this mode the watch continuously sends it's sensor events to the phone. This mode was intended to only be used for development.
 
 To set the watch to this mode set __ClientPaths.MODE_DEFAULT__ to __ClientPaths.MODE_PUSH__.
 
-##### Pull mode
+#### 3.2.6.2 Pull mode
 
 In this mode the watch will store it's sensor events in a FIFO buffer. When the phone sends a command to retrieve the buffer, the watch will send it to the phone.
 
@@ -234,15 +227,15 @@ The watch will send its buffer each time it receives a message defined by __Clie
 
     RemoteSensorManager.getInstance().getBuffer();
 
-###### Buffer
+#### 3.2.6.3 Buffer
 
 The buffer used with pull mode is an [Apache Commons CircularFifoBuffer](https://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/buffer/CircularFifoBuffer.html). The buffer is of set size and should be tuned to work with the needs of the algorithm. As of now it is set to contain approximately three seconds worth of sensor events.
 
-#### 3.2.4 Battery
+### 3.2.4 Battery
 
 As discussed above the battery consumption should decrease if the app is used with the pull mode instead of the push mode.
 
-### 3.3 Controller
+## 3.3 Controller
 
 This is a simplified sequence diagram for the Controller module. Each component will be explained further in this section.
 
@@ -257,15 +250,15 @@ In short, the controller module does the following:
 
 For the longer version, read on.
 
-#### 3.3.1 Sensor System
+### 3.3.1 Sensor System
 Sensor data is not delivered consistently from the Android framework on the HTC One m8 while the screen is turned off. We were able to create a successful hack that restarts the sensor manager when the screen is  turned off. This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
 
 **[Connect a sensor](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor)**
 
-#### 3.3.2 Package system
+### 3.3.2 Package system
 
-#### 3.3.3 Algorithm
+### 3.3.3 Algorithm
 
 **[Algorithm](https://github.com/iverasp/project_gravity/wiki/Algorithm)**
 
-### 3.4 Resources
+## 3.4 Resources
