@@ -1,23 +1,20 @@
-# Project Gravity
+## Project description
 
-1 Project description
-The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3. Though it has been tested on other devices, such as Samsung Galaxy S4, Samsung Note 3 and HTC One m8. While the watch application is mainly developed for the LG G Watch R. We've also tested it on the LG G Watch.
+The application is developed using the Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
 
-2 Setup
+#### [Chapter 1: Setup](https://github.com/iverasp/project_gravity/wiki/Chapter-1:-Setup)
 
-[3 Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Architecture)
+#### [Chapter 2: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-Architecture)
 
-[4 Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Testing)
+#### [Chapter 3: Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Testing)
 
-[5 Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Expansion_posibilites)
+#### [Chapter 4: Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Expansion_posibilites)
 
-[6 Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-6:-Libraries)
+#### [Chapter 5: Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Libraries)
 
-7 Research Paper
+##### [Download Research Paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
 
-[Research paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
-
-8 License
+##### License
 
 This entire project is Open Source. The code is licensed under the [Apache License](https://www.apache.org/licenses/)
 
