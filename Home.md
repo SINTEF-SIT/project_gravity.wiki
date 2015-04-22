@@ -1,4 +1,4 @@
-# Application
+# Project Gravity
 
 ## Project description
 The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3. Though it has been tested on other devices, such as Samsung Galaxy S4, Samsung Note 3 and HTC One m8. While the watch application is mainly developed for the LG G Watch R. We've also tested it on the LG G Watch.
@@ -27,7 +27,7 @@ See **[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)** for more 
 
 This is the main activity for the application, hence the name. It is the activity that is visible in the phones app drawer. It will show the AlarmFragment at all times, though the layout will vary if you are in "Advanced Mode".
 
-##### AlarmView
+##### AlarmView (#some-markdown-heading)
 
 **[AlarmView](https://github.com/iverasp/project_gravity/wiki/AlarmView)**
 
@@ -55,7 +55,7 @@ As some of the pages are only designed in XML and does not need any additional l
 #### Connection
 
 #### AlarmView
-[See AlarmView in mobile module](#Application)
+[See AlarmView in mobile module](#some-markdown-heading)
 
 #### Sensor handling (Push/Pull/Buffer)
 
