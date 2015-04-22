@@ -363,7 +363,13 @@ We have had some trouble receiving data at the requested rate from the android f
 
 ### 2.3.2 Package system
 
+The Controller class stores all sensor data objects incoming from all sensor sources connected to the system. In our current implementation, this would only include selected sensors from the phone and watch, but other devices could in theory be connected with some tweaking.
+
+A HashMap stores all the SensorData objects with it's SensorSession id in a HashMap. Every second the Controller packs the collected data for the past two seconds and sends it to the Algorithm. The first second is then deleted to save space, while all the new data are put in a new HashMap. This means that the algorithm will receive a new SensorData pack every second consisting of the last two seconds. It will be overlap. 
+
 ### 2.3.3 Algorithm
 **[see Chapter 3: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Algorithm)**
 
 ## 2.4 Resources
+
+This module handles all resources needed for both the application and watch, such as images, strings, dimensions etc. Since all modules have access to this one, much of the library dependencies are in the resources module build.gradle file.
