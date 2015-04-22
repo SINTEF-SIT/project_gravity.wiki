@@ -15,6 +15,10 @@ The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3
 
 ## 7 Videos
 
+### Test cases (published on YouTube)
+
+[![Test cases](http://img.youtube.com/vi/akkzaAUSc6I/0.jpg)](http://www.youtube.com/watch?v=akkzaAUSc6I)
+
 ## 8 Research Paper
 
 ## 9 License
