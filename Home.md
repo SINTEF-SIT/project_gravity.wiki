@@ -1,5 +1,7 @@
 ## Project description
 
+We're studying computer science @NTNU, and are doing a project for SINTEF as our final bachelor project. The main goal of the project is to make a fall detection system using an Android phone and watch, and aid SINTEF in their research in the same area. We'll try to make the detection more reliable by using the accelerometer and other sensors from both devices. Other goals include the use of multiple algorithms and refine the detection system.
+
 The application is developed using the Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
 
 #### [Chapter 1: Setup](https://github.com/iverasp/project_gravity/wiki/Chapter-1:-Setup)
