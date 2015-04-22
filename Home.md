@@ -19,9 +19,15 @@ This module includes all Android related code to build the phone application. It
 
 #### 3.1.1 MainService
 
-This service is always running (and is automatically stared by the phone when restarted - Not implemented yet). It creates a persistent notification with a small icon and the simple text "Detecting".
+This service is always running and is automatically stared at boot, and is therefore the part of the application that everything important needs to pass through in one way or another. 
+
+This service also handles notifications for the different states that the application can be in. The default notification is a persistent notification with a small icon and the simple text "Detecting". Once a fall i detected, the notification text changes to "Waiting to send alarm…" and a progress line is added to show the remaining time before an alarm is sent. The user can click on the notification in this state, which will start the application and allow the user to turn the alarm off. The notification text will also change if the alarm has been sent or cancelled, but will always return to it's default state after 5 seconds. The following image, represents the different alarm states that the application is in.
+
+![State](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/state.png)
 
 See **[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)** for more information on how the Service starts the alarm when a fall is detected.
+
+##### BootReceiver
 
 #### 3.1.2 MainActivity
 
