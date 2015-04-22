@@ -56,7 +56,7 @@ As some of the pages are only designed in XML and does not need any additional l
 
 #### AlarmView
 
-**[See AlarmView in mobile module](https://github.com/iverasp/project_gravity/wiki#AlarmView)**
+**[See AlarmView in mobile module](https://github.com/iverasp/project_gravity/wiki/Home#AlarmView)**
 
 #### Sensor handling (Push/Pull/Buffer)
 
