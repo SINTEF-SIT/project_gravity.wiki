@@ -64,13 +64,13 @@ These methods does only check one reading at a time, so if you are checking data
     
 
 ###Formulas
-Basic total acceleration:
-   \begin{equation}
-   \mid A_T\mid = \sqrt{\mid A_x \mid^2+\mid A_y \mid^2+\mid A_z \mid^2}
+Basic Total Acceleration:
 
-Vertical acceleration:
-   \begin{equation}
-   \mid A_v \mid = \mid A_x sin \Theta _z + A_y sin \Theta _y - A_z cos \Theta _y \cdot cos \Theta _z \mid
+![Basic Total Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AT.gif)
+
+Vertical Acceleration:
+
+![Vertical Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AV.gif)
 
 ##Phone Pattern recognition
 The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
@@ -149,6 +149,5 @@ Used to get the values where they are needed in the patternRecognition-method.
 
 ##Formula
 Fall Index:
-\begin{equation}
-FI_i = \sqrt{\sum_{k=x,y,z} \sum_{i-j}^i ((A_k)\_i - (A_k)_{i-1})^2}
-\end{equation}
+
+![Fall Index equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_FIi.gif)
