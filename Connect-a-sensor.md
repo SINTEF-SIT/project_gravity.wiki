@@ -93,13 +93,14 @@ You create the data object with the sensor data you get from the onSensorChanged
     AccelerometerData.class
     GravityData.class
     GyroscopeData.class
+    LinearAccelerationData.class
+    MagneticFieldData.class
     RotationVector.class
-    SensorData.class
+    SensorDataObject.class
 
 These are very helpful to use, as they are more practical when used in the fall detection algorithm. The last parameter to a SensorData class is the time captured, this you will get from event.timestamp in the onSensorChanged() method. You send the data using EventBus, calling:
 
     EventBus.getDefault().post(sensordata);
 
 Once you send this data, the algorithm will begin to use it to detect a fall. Make sure you have a good frequency sending data, but anything over 100Hz is not necessary.
-
 
