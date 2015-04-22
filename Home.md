@@ -18,3 +18,5 @@ The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3
 [Research paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
 
 ## 8 License
+
+This entire project is Open Source. The code is licensed under the [Apache License](https://www.apache.org/licenses/)
