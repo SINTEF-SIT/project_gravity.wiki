@@ -27,7 +27,7 @@ See **[Alarm](https://github.com/iverasp/project_gravity/wiki/Alarm)** for more 
 
 This is the main activity for the application, hence the name. It is the activity that is visible in the phones app drawer. It will show the AlarmFragment at all times, though the layout will vary if you are in "Advanced Mode".
 
-<h5 id="AlarmView">AlarmView</h5>
+##### AlarmView
 
 **[AlarmView](https://github.com/iverasp/project_gravity/wiki/AlarmView)**
 
@@ -55,8 +55,7 @@ As some of the pages are only designed in XML and does not need any additional l
 #### Connection
 
 #### AlarmView
-
-**[See AlarmView in mobile module](https://github.com/iverasp/project_gravity/wiki/Home#AlarmView)**
+[See AlarmView in mobile module](#####AlarmView)
 
 #### Sensor handling (Push/Pull/Buffer)
 
