@@ -15,4 +15,6 @@ The phone application is mainly developed for Samsung Galaxy S3 with Android 4.3
 
 ## 7 Research Paper
 
+[Research paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
+
 ## 8 License
