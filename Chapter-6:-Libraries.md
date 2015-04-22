@@ -21,3 +21,21 @@ Used for generating graphs of sensor events in the app on the phone.
 [Google Play Service](http://developer.android.com/google/play-services/setup.html)
 
 Used for Bluetooth communication between the phone and watch.
+
+#### ButterKnife
+
+[github.com/JakeWharton/butterknife](https://github.com/JakeWharton/butterknife)
+
+Used to inject views into Java classes.
+
+#### PagerSlidingTabStrip
+
+[github.com/astuetz/PagerSlidingTabStrip](https://github.com/astuetz/PagerSlidingTabStrip)
+
+Used for UI in the advanced settings menu.
+
+#### google-gson
+
+[code.google.com/p/google-gson/](https://code.google.com/p/google-gson/)
+
+Used by the sensor recorder to convert Java objects to JSON.
