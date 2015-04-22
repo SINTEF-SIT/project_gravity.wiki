@@ -63,6 +63,19 @@ As some of the pages are only designed in XML and does not need any additional l
 
 ### 3.3 Controller
 
+This is a simplified sequence diagram for the Controller module. Each component will be explained further in this section.
+
+![Controller System](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/sequence_sensor_data.png)
+
+In short, the controller module does the following:
+
+- Handle incoming sensor data
+- Pack sensor data in reasonable sized packets, and sends them at a fixed rate to the algorithm
+- Run the algorithm on each pack it receives
+- Notify the MainService for any falls detected
+
+For the longer version, read on.
+
 #### 3.3.1 Sensor System
 Sensor data is not delivered consistently from the Android framework on the HTC One m8 while the screen is turned off. We were able to create a successful hack that restarts the sensor manager when the screen is  turned off. This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
 
