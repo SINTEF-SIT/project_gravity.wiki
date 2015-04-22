@@ -55,7 +55,7 @@ As some of the pages are only designed in XML and does not need any additional l
 #### Connection
 
 #### AlarmView
-[See AlarmView in mobile module](#####AlarmView)
+[See AlarmView in mobile module](#Application)
 
 #### Sensor handling (Push/Pull/Buffer)
 
