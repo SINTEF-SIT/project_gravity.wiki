@@ -16,7 +16,7 @@ Go to your account on GitHub and select the forked repository. The URL should lo
 
 Click on the handy "Clone in Desktop" button to launch GitHub for (Mac/Windows/Linux) and start the clone.
 
-[[https://help.github.com/assets/images/help/repository/clone_in_mac.jpg | height="200"]]
+[[https://help.github.com/assets/images/help/repository/clone_in_mac.jpg | height="50"]]
 
 You'll need to select a folder on your Mac to store the local copy, so just select a suitable location and click "Clone".
 
