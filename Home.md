@@ -4,7 +4,7 @@
 
 #### Project description
 
-As part of a bachelor degree, we are seven students doing our final bachelor paper for SINTEF.  The  main  theme  of  this project  is  to  aid  SINTEF  in  their  research  of fall detection, and create an open source fall detection system using an Android phone and watch. We have made fall detection more reliable using Threshold and Pattern Recognition algorithms on both devices. Other goals include the use of multiple algorithms and refine the detection system.
+The  main  theme  of  this project  is  to create an open source fall detection system using an Android phone and watch. We have made fall detection more reliable using Threshold and Pattern Recognition algorithms on both devices. Other goals include the use of multiple algorithms and refine the detection system.
 
 The application is developed using the Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
 
