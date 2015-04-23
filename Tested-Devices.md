@@ -14,5 +14,5 @@ Watches Tested
 
 | Model        | Android wear version  | Issues/Comments  |
 | ------------- |:-------------:| -----:|
-| [LG G watch](http://en.wikipedia.org/wiki/LG_G_Watch) | 5.0.2 | |
-| [LG G watch R](http://en.wikipedia.org/wiki/LG_G_Watch_R) | 5.0.2 | |
+| [LG G watch](http://en.wikipedia.org/wiki/LG_G_Watch) | 5.0.2 | Consistent sensor rate |
+| [LG G watch R](http://en.wikipedia.org/wiki/LG_G_Watch_R) | 5.0.2 | Consistent sensor rate |
