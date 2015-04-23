@@ -7,7 +7,7 @@ Go to [link](http://developer.android.com/tools/studio/index.html), to download 
 The first thing to do is fork (make a copy of) this repo.
 Please see the [GitHub Fork Documentation](https://help.github.com/articles/fork-a-repo/) for more information.
 
-[[ https://help.github.com/assets/images/help/repository/fork_button.jpg | height = 200px ]]
+[[ https://help.github.com/assets/images/help/repository/fork_button.jpg ]]
 
 ## 1.3 Cloning
 Once you have forked your own version of this repository you will need to clone it, so that you have a syncable, local copy.
