@@ -14,9 +14,9 @@ The application is developed using the Samsung Galaxy S3 with Android 4.3 and th
 ##### [Chapter 4: Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Testing)
 ##### [Chapter 5: Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Expansion-possibilities)
 ##### [Chapter 6: Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-6:-Libraries)
-
+<!--
 ##### [Download Research Paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
-
+-->
 ##### License
 
 This entire project is Open Source. The code is licensed under the [Apache License](https://www.apache.org/licenses/)
