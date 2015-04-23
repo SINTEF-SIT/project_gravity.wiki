@@ -1,6 +1,9 @@
 ## 4.1 Non-physical testing
 
 ### 4.1.1 Software testing
+There are some basic unit tests implemented. They mostly cover the algorithms. The tests consists of running the algorithms with manualy generated sensor values, which always will return either true or false.
+
+There are some integration test cases, which simulates: sensor data comming from the sensor, going through the bus, evaluation by the algorithm, and returning true or false to the bus.
 
 ### 4.1.2 User testing
 
