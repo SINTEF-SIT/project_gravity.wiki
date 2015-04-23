@@ -6,6 +6,7 @@ There are some basic unit tests implemented. They mostly cover the algorithms. T
 There are some integration test cases, which simulates: sensor data comming from the sensor, going through the bus, evaluation by the algorithm, and returning true or false to the bus.
 
 ### 4.1.2 User testing
+The user testing that has been done are acceptance testing with the customer, and usability testing with a group of test persons.
 
 ## 4.2 Physical testing
 
