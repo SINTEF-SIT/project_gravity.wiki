@@ -1,40 +1,40 @@
 Content:
-**[2.1 Mobile](#21-mobile)**
-**[2.1.1 MainService](#211-mainservice)**
-**[2.1.1.1 Notification](#2111-notification)**
-**[2.1.1.2 Notification/Alarm States](#2112-notification/alarmstates)**
-**[2.1.1.3 Fall Detection Response](#2113-fall-detection-response)**
-**[2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)**
-**[2.1.1.5 BootReceiver](#2115-bootreceiver)**
-**[2.1.2 MainActivity](#212-mainactivity)**
-**[2.1.2.1 AlarmFragment](#2121-alarmfragment)**
-**[2.1.2.2 AlarmView](#2122-alarmview)**
-**[2.1.2.3 Enabling Advanced Mode](#2123-enabling-advanced-mode)**
-**[2.1.3 Wizard](#213-wizard)**
-**[2.1.4 Advanced Mode](#214-advanced-mode)**
-**[2.1.4.1 Graph](#2141-graph)**
-**[2.1.4.2 Thresholds and Algorithms](#2142-thresholds-and-algorithms)**
-**[2.1.4.3 Recording and Record History](#2143-recording-and-record-history)**
-**[2.1.4.3.1 Sensor Receiving Server](#21431-sensor-receiving-server)**
-**[2.2 Wear](#22-wear)**
-**[2.2.1 Lifecycle](#221-lifecycle)**
-**[2.2.2 Connection](#222-connection)**
-**[2.2.3 Defined Messages](#223-defined-messages)**
-**[2.2.4 Testing Modes](#224-testing-modes)**
-**[2.2.5 AlarmView](#225-alarmview)**
-**[2.2.6 Sensor Handling](#226-sensor-handling)**
-**[2.2.6.1 Push Mode](#2261-push-mode)**
-**[2.2.6.2 Pull Mode](#2262-pull-mode)**
-**[2.2.6.3 Buffer](#2263-buffer)**
-**[2.2.7 Battery](#227-battery)**
-**[2.3 Controller](#23-controller)**
-**[2.3.1 Sensor System](#231-sensor-system)**
-**[2.3.1.1 SensorSession](#2311-sensorsession)**
-**[2.3.1.2 SensorData](#2312-sensordata)**
-**[2.3.1.3 Limitations in Android](#2313-limitations-in-android)**
-**[2.3.2 Package System](#232-package-system)**
-**[2.3.3 Algorithm](#233-algorithm)**
-**[2.4 Resources](#24-resources)**
+* **[2.1 Mobile](#21-mobile)**
+* **[2.1.1 MainService](#211-mainservice)**
+* **[2.1.1.1 Notification](#2111-notification)**
+* **[2.1.1.2 Notification/Alarm States](#2112-notification/alarmstates)**
+* **[2.1.1.3 Fall Detection Response](#2113-fall-detection-response)**
+* **[2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)**
+* **[2.1.1.5 BootReceiver](#2115-bootreceiver)**
+* **[2.1.2 MainActivity](#212-mainactivity)**
+* **[2.1.2.1 AlarmFragment](#2121-alarmfragment)**
+* **[2.1.2.2 AlarmView](#2122-alarmview)**
+* **[2.1.2.3 Enabling Advanced Mode](#2123-enabling-advanced-mode)**
+* **[2.1.3 Wizard](#213-wizard)**
+* **[2.1.4 Advanced Mode](#214-advanced-mode)**
+* **[2.1.4.1 Graph](#2141-graph)**
+* **[2.1.4.2 Thresholds and Algorithms](#2142-thresholds-and-algorithms)**
+* **[2.1.4.3 Recording and Record History](#2143-recording-and-record-history)**
+* **[2.1.4.3.1 Sensor Receiving Server](#21431-sensor-receiving-server)**
+* **[2.2 Wear](#22-wear)**
+* **[2.2.1 Lifecycle](#221-lifecycle)**
+* **[2.2.2 Connection](#222-connection)**
+* **[2.2.3 Defined Messages](#223-defined-messages)**
+* **[2.2.4 Testing Modes](#224-testing-modes)**
+* **[2.2.5 AlarmView](#225-alarmview)**
+* **[2.2.6 Sensor Handling](#226-sensor-handling)**
+* **[2.2.6.1 Push Mode](#2261-push-mode)**
+* **[2.2.6.2 Pull Mode](#2262-pull-mode)**
+* **[2.2.6.3 Buffer](#2263-buffer)**
+* **[2.2.7 Battery](#227-battery)**
+* **[2.3 Controller](#23-controller)**
+* **[2.3.1 Sensor System](#231-sensor-system)**
+* **[2.3.1.1 SensorSession](#2311-sensorsession)**
+* **[2.3.1.2 SensorData](#2312-sensordata)**
+* **[2.3.1.3 Limitations in Android](#2313-limitations-in-android)**
+* **[2.3.2 Package System](#232-package-system)**
+* **[2.3.3 Algorithm](#233-algorithm)**
+* **[2.4 Resources](#24-resources)**
 
 The application is divided into 4 different modules: mobile, watch, controller, and resources. This diagram shows the dependencies:
 
