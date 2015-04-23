@@ -1,3 +1,41 @@
+Content:
+**[2.1 Mobile](#21-mobile)**
+**[2.1.1 MainService](#211-mainservice)**
+**[2.1.1.1 Notification](#2111-notification)**
+**[2.1.1.2 Notification/Alarm States](#2112-notification/alarmstates)**
+**[2.1.1.3 Fall Detection Response](#2113-fall-detection-response)**
+**[2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)**
+**[2.1.1.5 BootReceiver](#2115-bootreceiver)**
+**[2.1.2 MainActivity](#212-mainactivity)**
+**[2.1.2.1 AlarmFragment](#2121-alarmfragment)**
+**[2.1.2.2 AlarmView](#2122-alarmview)**
+**[2.1.2.3 Enabling Advanced Mode](#2123-enabling-advanced-mode)**
+**[2.1.3 Wizard](#213-wizard)**
+**[2.1.4 Advanced Mode](#214-advanced-mode)**
+**[2.1.4.1 Graph](#2141-graph)**
+**[2.1.4.2 Thresholds and Algorithms](#2142-thresholds-and-algorithms)**
+**[2.1.4.3 Recording and Record History](#2143-recording-and-record-history)**
+**[2.1.4.3.1 Sensor Receiving Server](#21431-sensor-receiving-server)**
+**[2.2 Wear](#22-wear)**
+**[2.2.1 Lifecycle](#221-lifecycle)**
+**[2.2.2 Connection](#222-connection)**
+**[2.2.3 Defined Messages](#223-defined-messages)**
+**[2.2.4 Testing Modes](#224-testing-modes)**
+**[2.2.5 AlarmView](#225-alarmview)**
+**[2.2.6 Sensor Handling](#226-sensor-handling)**
+**[2.2.6.1 Push Mode](#2261-push-mode)**
+**[2.2.6.2 Pull Mode](#2262-pull-mode)**
+**[2.2.6.3 Buffer](#2263-buffer)**
+**[2.2.7 Battery](#227-battery)**
+**[2.3 Controller](#23-controller)**
+**[2.3.1 Sensor System](#231-sensor-system)**
+**[2.3.1.1 SensorSession](#2311-sensorsession)**
+**[2.3.1.2 SensorData](#2312-sensordata)**
+**[2.3.1.3 Limitations in Android](#2313-limitations-in-android)**
+**[2.3.2 Package System](#232-package-system)**
+**[2.3.3 Algorithm](#233-algorithm)**
+**[2.4 Resources](#24-resources)**
+
 The application is divided into 4 different modules: mobile, watch, controller, and resources. This diagram shows the dependencies:
 
 ![Module dependencies](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/module_dependencies.png)
@@ -152,7 +190,7 @@ In Advanced Mode you're able to debug many things like, the retrieval of sensor 
 
 All connected sensors will be shown in the graph with their SensorSession id. More on the sensor system in 3.3.1. You can zoom in, zoom out and reset zoom.
 
-#### 2.1.4.2 Thresholds
+#### 2.1.4.2 Thresholds and Algorithms
 
 In this view you can change the algorithm used for fall detection. You can change thresholds for the different parts of the algorithm as well.
 
@@ -191,6 +229,7 @@ The last 10 recordings are stored locally and are able to be re-sent if needed. 
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_record_history.png | height = 400px ]]
 
 ##### 2.1.4.3.1 Sensor Receiving Server
+
 A java server is developed to receive the sensor data. The server is kept in this repository: https://github.com/OleHalvor/GravityServer
 The main purpose of the server is to store the sensor recordings to files. The server also contains a class for parsing the data.
 
@@ -204,7 +243,7 @@ The class "JsonParserFallData" in the server reads a file and prints out sensor 
 
 The watch application is simple in that it does not interact that much with the user, does not run any algorithm and does not communicate with anything but the phone.
 
-### 2.2.1 The lifecycle of the watch application
+### 2.2.1 Lifecycle
 
 The app installs itself as a service and runs in the background where it does the following procedures:
 
@@ -224,7 +263,7 @@ The communication consists of both Messages and Data Items. __DataItem__ is used
 - Messages are used for starting and stopping events such as the alarm and triggering the watch to send its buffer to the phone.
 - Data Items are used to encapsulate and send the buffer
 
-### 2.2.3 Defined messages
+### 2.2.3 Defined Messages
 
 The following messages are used to control the remote events on the phone or watch
 
@@ -237,24 +276,25 @@ The following messages are used to control the remote events on the phone or wat
 - _STOP_ALARM:_ Stops the alarm on the phone and watch
 - _ALARM_PROGRESS:_ Updates the progress of the countdown for the alarm. Used to synchronize the progress of the countdown with the one on the phone
 
-### 2.2.4 Testing modes
+### 2.2.4 Testing Modes
 
 The app is designed to primarily store the sensor events in a buffer and only send them when the phone says it needs them. However, for testing purposes and shortage of time, the watch is now sending sensor event data continuously without interaction with the phone.
 
 ### 2.2.5 AlarmView
+
 [See 2.1.2.2 AlarmView in mobile module](#2122-alarmview)
 
-### 2.2.6 Sensor handling
+### 2.2.6 Sensor Handling
 
 The wear app has two modes of operation, Push or Pull.
 
-#### 2.2.6.1 Push mode
+#### 2.2.6.1 Push Mode
 
 In this mode the watch continuously sends it's sensor events to the phone. This mode was intended to only be used for development.
 
 To set the watch to this mode set __ClientPaths.MODE_DEFAULT__ to __ClientPaths.MODE_PUSH__.
 
-#### 2.2.6.2 Pull mode
+#### 2.2.6.2 Pull Mode
 
 In this mode the watch will store it's sensor events in a FIFO buffer. When the phone sends a command to retrieve the buffer, the watch will send it to the phone.
 
@@ -401,7 +441,7 @@ Once you send this data, the algorithm will begin to use it to detect a fall. Ma
 
 We have had some trouble receiving data at the requested rate from the android framework. This issue was most evident when the screen was turned off. Especially on the HTC One m8, sensor data frequency dropped to 3 readings per second when the screen was turned off. It's not something to work with in regards to fall detection. Please check the sensor frequency on the device you are developing on. You can simply do this by going to Controller.java class and change DBG_RATE to true. We were able to create a successful hack that restarts the sensor manager when the screen is turned off. [see 2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)  This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
 
-### 2.3.2 Package system
+### 2.3.2 Package System
 
 The Controller class stores all sensor data objects incoming from all sensor sources connected to the system. In our current implementation, this would only include selected sensors from the phone and watch, but other devices could in theory be connected with some tweaking.
 
