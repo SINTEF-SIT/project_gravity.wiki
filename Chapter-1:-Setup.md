@@ -30,8 +30,9 @@ Alternatively you can clone it directly from Android Studio:
 
 Open Android Studio, select from the menu, file -> import project, and select your cloned repository. This process should be straight forward. Please see [Chapter 2: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-Architecture) to understand the code structure and architecture.
 
-## 1.5 Download APK.
+## 1.5 Download APK
 
+[Download Phone Application](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/mobile-release.apk)[Download Watch Application](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/wear-release.apk)
 
 ## 1.6 Useful tips
 Make sure you install the application on the mobile and watch from the same computer.
