@@ -1,6 +1,6 @@
 [[https://raw.githubusercontent.com/iverasp/project_gravity/master/resources/src/main/res/drawable-xxxhdpi/ic_launcher.png]]
 
-[[ http://www.tu.no/migration_catalog/2005/09/06/sintef-logo0509061743.jpg/alternates/h1080/Sintef%20logo0509061743.jpg | height = 200px ]]
+[[ http://www.tu.no/migration_catalog/2005/09/06/sintef-logo0509061743.jpg/alternates/h1080/Sintef%20logo0509061743.jpg ]]
 
 #### Project description
 
