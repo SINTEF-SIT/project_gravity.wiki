@@ -1,5 +1,7 @@
 [[https://raw.githubusercontent.com/iverasp/project_gravity/master/resources/src/main/res/drawable-xxxhdpi/ic_launcher.png]]
 
+[[ http://www.tu.no/migration_catalog/2005/09/06/sintef-logo0509061743.jpg/alternates/h1080/Sintef%20logo0509061743.jpg | height = 200px ]]
+
 #### Project description
 
 We're studying computer science @NTNU, and are doing a project for SINTEF as our final bachelor project. The main goal of the project is to make a fall detection system using an Android phone and watch, and aid SINTEF in their research in the same area. We'll try to make the detection more reliable by using the accelerometer and other sensors from both devices. Other goals include the use of multiple algorithms and refine the detection system.
