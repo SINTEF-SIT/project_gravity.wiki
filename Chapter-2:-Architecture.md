@@ -158,7 +158,47 @@ In this view you can change the algorithm used for fall detection. You can chang
 
 For future development, there should be a better system to include these algorithms and thresholds in this menu. Only the relevant thresholds should be shown to the selected algorithm. Much of the current implementation is hard coded, which is not good code.
 
-#### [2.1.4.3 Recording and Record History](https://github.com/iverasp/project_gravity/wiki/3.1.4.3-Recording)
+#### 2.1.4.3 Recording and Record History
+
+[[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_record.png | height = 400px ]]
+
+The software supports recording of sensor data. This is found in the "record" tab under "advanced". 
+The purpose of this is to analyze data from falls to optimize (or debug) the algorithms and/or thresholds.
+The RecordFragment class records sensor data and evaluations from the algorithms. These objects are put in a json-file, and sent to a server.
+
+When you press record, the alarm function is turned off and the RecordFragment class starts listening on the bus. When you are done recording you need to manually activate the alarm-function again. This is done with a slider in the upper right corner of the advanded tab.
+
+The RecordFragment class listnes on the eventBus after two data types: RecordEventData and RecordAlgorithmData
+
+RecordEventData is output from the currently running algorithm. They consist of calculations done within each algorithm. Each RecordEventData object consists of: 
+1. SensorDataType. 
+2. Value 
+3. The current system time. 
+Examples of types are: "Total acceleration" and "Vertical acceleration". The data is put on the eventBus immidiately after the calculation is done
+
+RecordAlgorithmData is whether an algorithm returned "true" or "false" on a specific set of sensor data. The RecordAlgorithmData contains: 1. ID - which is the system time when the algorithm began to evaluete the specific sensor data. 2: Name - which algorithm did the evaluation. 3: isFall - whether this data in this algorithm was considered a fall. 4: - The time of the evaluation.
+
+Since the algorithms are connected in a chain, the "ID" field of the RecordAlgorithmData is used to follow a specific set of sensor data throughout the algorithms. If all the algorithms return "true" - it is considered a fall. If one algorithms returns "false" the set of sensor data is discarded - and no more algorithms will evaluate them.
+
+The RecordFragment class sorts the RecordAlgorithmData on the "ID" field, this makes the process of following a set of algorithm calls easier.
+
+[[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_recording.png | height = 400px ]]
+[[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_send_recording.png | height = 400px ]]
+
+When you press the stop button in the record view, you are asked to fill out the fall case ID and the URL and port of the server you want to send to. When you click send a TCP connection is established, the json-file gets sent, and the connection is closed.
+The last 10 recordings are stored locally and are able to be re-sent if needed. This is done in the "Record History" tab.
+
+[[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_record_history.png | height = 400px ]]
+
+##### 2.1.4.3.1 Sensor Receiving Server
+A java server is developed to receive the sensor data. The server is kept in this repository: https://github.com/OleHalvor/GravityServer
+The main purpose of the server is to store the sensor recordings to files. The server also contains a class for parsing the data.
+
+The server listenes on a given port, and everything that comes in is saved to a .json file. The server also tries to retrieve the fall case ID from the json-file. The file is named after the fall ID, with a number at the end. The number is used to avoid duplicate files. If you send ID=2 three times the files will be named: ID2NR1, ID2NR2 and ID2NR3. The number chosen at the end is always the lowest available.
+
+In addition to saving the files, the server shows some output when a file is received. This is used to debug or for statistics. The info showed contains: ID and NR of the fall, whether it was a fall(true) or not(false), the size of the sensor data arrays and the length of the recording.
+
+The class "JsonParserFallData" in the server reads a file and prints out sensor values (or algorithm calculations) in a Microsoft Excel friendly way.
 
 ## 2.2 Wear
 
