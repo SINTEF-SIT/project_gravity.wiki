@@ -1,4 +1,4 @@
-[[ http://www.sintef.no/contentassets/2fc6bbd7460141edbe185c5cac0f683b/sintef_hovedlogo_blaa.jpg | height = 50px ]]
+[[ http://www.sintef.no/contentassets/2fc6bbd7460141edbe185c5cac0f683b/sintef_hovedlogo_blaa.jpg | height = 80px ]]
 
 [[https://raw.githubusercontent.com/iverasp/project_gravity/master/resources/src/main/res/drawable-xxxhdpi/ic_launcher.png]]
 
