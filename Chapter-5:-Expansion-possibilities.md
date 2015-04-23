@@ -1,4 +1,4 @@
-#### FuzzyLogic
+#### Fuzzy logic
 
 WIP
 
