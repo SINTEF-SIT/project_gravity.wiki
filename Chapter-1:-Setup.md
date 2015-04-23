@@ -32,7 +32,9 @@ Open Android Studio, select from the menu, file -> import project, and select yo
 
 ## 1.5 Download APK
 
-[Download Phone Application](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/mobile-release.apk)[Download Watch Application](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/wear-release.apk)
+[Download](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/mobile-release.apk) Phone Application
+
+[Download](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/wear-release.apk) Watch Application
 
 ## 1.6 Useful tips
 Make sure you install the application on the mobile and watch from the same computer.
