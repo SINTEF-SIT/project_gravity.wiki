@@ -11,7 +11,7 @@ The next step is to ''clip'' the table at the measured acceleration which give y
 ![Defuzzified table with center of gravity](https://github.com/iverasp/project_gravity/blob/master/wiki_resources/defuzzifiation.png)
 
 
-###Macine learning (Artificial neural network)
+###Machine learning (Artificial neural network)
 Artificial neural networks(ANN) is inspired by biological neural networks. It often take in many input values that are unknown. The ANN then uses all these input values in approximate functions. These functions are the ''neurons'' and they are often interconnected. They are capable of machine learning because the ''neurons'' are able to adapt based on the input values it receives. In this project it can learn what is a fall and what is not by training on the sensordata from the devices and get input on what is a fall and what is not.
 
 #### Adding sensors
