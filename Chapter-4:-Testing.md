@@ -20,7 +20,7 @@ The “jsonParserFallData” class in the server reads a json-file, and prints o
 Since the files contains timestamps of both algorithm evaluations and of sensor data readings, it’s possible to check exactly what sensor reading caused a fall to be detected. However, we did this manually by looking directly on the graphs maxima.
 Eksample of a graph: (Test case 1)
 [[http://i.imgur.com/MKV5tMd.png | height = 400px ]]
-The Y-axis is m/s^2   and  The X-axis is the sequential number of the sensor reading.
+The Y-axis is m/s^2   and  The X-axis is the sequential number of the sensor reading. The standard frequency of sensor recordings is 25Hz
 
 
 ### 4.2.4 Videos
