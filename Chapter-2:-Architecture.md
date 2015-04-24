@@ -6,7 +6,7 @@
 * **[2.1.1.1 Notification](#2111-notification)**
 * **[2.1.1.2 Notification/Alarm States](#2112-notification/alarmstates)**
 * **[2.1.1.3 Fall Detection Response](#2113-fall-detection-response)**
-* **[2.1.1.4 Broader Sensor Support for Devices](#2114-broader-sensor-support-for-devices)**
+* **[2.1.1.4 Broader Sensor Support](#2114-broader-sensor-support)**
 * **[2.1.1.5 BootReceiver](#2115-bootreceiver)**
 * **[2.1.2 MainActivity](#212-mainactivity)**
 * **[2.1.2.1 AlarmFragment](#2121-alarmfragment)**
@@ -63,7 +63,7 @@ This service is automatically stared at boot and is always running, therefore it
 The default notification is a persistent notification with a small icon and the simple text "Detecting". Once a fall i detected, the notification text changes to "Waiting to send alarm…" and a progress line is added to show the remaining time before an alarm is sent. The user can click on the notification in this state, which will start the application and allow the user to turn the alarm off. The notification text will also change if the alarm has been sent or cancelled, but will always return to it's default state after 5 seconds. 
 
 #### 2.1.1.2 Notification/Alarm States
-The following image, represents the different alarm states that the application is in.
+The following image, represents the different alarm states that the application is in. Each time a cycle has ended (in the END state), it will start a new cycle after 5 seconds at the START state.
 
 ![State](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/state.png)
 
@@ -105,9 +105,9 @@ We have some constants that handles the time aspect of the alarm:
 
 The user is allowed to turn off the alarm within 60 seconds. After the 60 seconds, a caretaker and a next of kin will be notified. In our current implementation, only the next of kin is contacted, calling the person with speaker turned on. This code is found in AlarmFragment.
 
-#### 2.1.1.4 Broader Sensor Support for Devices
+#### 2.1.1.4 Broader Sensor Support
 
-The service also creates a [WakeLock](http://developer.android.com/reference/android/os/PowerManager.WakeLock.html) that will force the device to stay on at the level that was requested when the wake lock was created. The service then listens for Intent.ACTION_SCREEN_OFF (events created by the Android system each time the screen has turned off), and restarts the phones sensor manager. This has been proven helpful on a few devices, including the Samsung Galaxy Note 3. See ["Getting Android Sensor Events While The Screen is Off"](http://nosemaj.org/android-persistent-sensors) for more information.
+Although sensor frequency is stable on Samsung Galaxy S3, there are many devices that are unstable. For this reason, the service also creates a [WakeLock](http://developer.android.com/reference/android/os/PowerManager.WakeLock.html) that will force the device to stay on at the level that was requested when the wake lock was created. The service then listens for Intent.ACTION_SCREEN_OFF (events created by the Android system each time the screen has turned off), and restarts the phones sensor manager. This has been proven helpful on a few devices, including the Samsung Galaxy Note 3. See ["Getting Android Sensor Events While The Screen is Off"](http://nosemaj.org/android-persistent-sensors) for more information. To our knowledge, this addition has no negative impact on devices where sensor frequency is already stable. 
 
 #### 2.1.1.5 BootReceiver
 
@@ -119,12 +119,12 @@ This is the main activity for the application, hence the name. It is the activit
 
 #### 2.1.2.1 AlarmFragment
 
-The AlarmFragment is the only content that should be visible to the end user in our current implementation. The idea is that the user never actually uses the application, other than in case of a fall. These are the two states that the user sees, either no alarm, or an alarm is about to go off:
+The AlarmFragment is the only content that should be visible to the end user in our current implementation. The idea is that the user never actually uses the application, other than in case of a fall. The View is an AlarmView, and is made to show the two states that the user sees, either no alarm, or an alarm is about to go off:
 
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_no_alarm.png | height = 400px ]]
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_alarm_progress.png | height = 400px ]]
 
-For future development, we think that  some sort of history or an activity log would greatly benefit the user. The user would then be able to see when alarms has gone off, an if the next of kin or caretaker has been notified or are on their way to help.
+For future development, we think that  some sort of history or an activity log would greatly benefit the user. The user would then be able to see when alarms has gone off, an if the next of kin or caretaker has been notified or are on their way to help. 
 
 #### 2.1.2.2 AlarmView
 
@@ -203,7 +203,7 @@ All connected sensors will be shown in the graph with their SensorSession id. Mo
 
 In this view you can change the algorithm used for fall detection. You can change thresholds for the different parts of the algorithm as well.
 
-For future development, there should be a better system to include these algorithms and thresholds in this menu. Only the relevant thresholds should be shown to the selected algorithm. Much of the current implementation is hard coded, which is not good code.
+For future development, there should be a better system to include these algorithms and thresholds in this menu. Only the relevant thresholds should be shown to the selected algorithm.
 
 #### 2.1.4.3 Recording and Record History
 
