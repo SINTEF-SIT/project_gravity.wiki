@@ -160,7 +160,8 @@ For the longer version, read on.
 
 Our architecture allows for multiple devices to send their sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithms and expand the SensorLocations and SensorDevices that are implemented.
 
-The following is a short description on the main components in regards to the sensor system. A more thorough guide is found in [Chapter 2](http://).
+The following is a short description on the main components in regards to the sensor system. A more thorough guide is found in [2.4 How to Handle Sensor Data](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide/#24-how-to-handle-sensor-data)
+
 
 A SensorSession object is composed of four components:
 
