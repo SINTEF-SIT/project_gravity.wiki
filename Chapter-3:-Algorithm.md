@@ -29,6 +29,17 @@ The phone algorithm receives input data as a SensorAlgorithmPack and begins by u
 
 The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical.
 
+##### 3.2.1.1.1 Formulas
+
+Basic Total Acceleration:
+
+![Basic Total Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AT.gif)
+
+Vertical Acceleration:
+
+![Vertical Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AV.gif)
+
+
 #### 3.2.1.2 Usage
 
     isFall(double x, double y, double tetaY, double z, double tetaZ);
@@ -52,16 +63,6 @@ Takes in the acceleration in the x, y and z axis and returns the total accelerat
 Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value.
 
 These methods does only check one reading at a time, so if you are checking data for more than one point, you have to set it up in a loop.
-
-#### 3.2.1.3 Formulas
-
-Basic Total Acceleration:
-
-![Basic Total Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AT.gif)
-
-Vertical Acceleration:
-
-![Vertical Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AV.gif)
 
 ### 3.2.2 Phone Pattern recognition
 
