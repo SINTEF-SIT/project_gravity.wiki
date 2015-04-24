@@ -76,7 +76,7 @@ For more information see [2.1 MainActivity](https://github.com/iverasp/project_g
 
 The watch application is simple in that it does not interact that much with the user, does not run any algorithm and does not communicate with anything but the phone.
 
-### 2.2.1 Lifecycle
+### 3.2.1 Lifecycle
 
 The app installs itself as a service and runs in the background where it does the following procedures:
 
@@ -87,7 +87,7 @@ The app installs itself as a service and runs in the background where it does th
     - The countdown is synchronized with the phone
     - If the user presses the button on the phone the view is discarded
 
-### 2.2.2 Connection
+### 3.2.2 Connection
 
 The connection between the phone and the watch utilizes the Bluetooth Low Energy (BLE) stack and the appropriate Android API functions.
 
@@ -96,7 +96,7 @@ The communication consists of both Messages and Data Items. __DataItem__ is used
 - Messages are used for starting and stopping events such as the alarm and triggering the watch to send its buffer to the phone.
 - Data Items are used to encapsulate and send the buffer
 
-### 2.2.3 Defined Messages
+### 3.2.3 Defined Messages
 
 The following messages are used to control the remote events on the phone or watch
 
@@ -109,21 +109,21 @@ The following messages are used to control the remote events on the phone or wat
 - _STOP_ALARM:_ Stops the alarm on the phone and watch
 - _ALARM_PROGRESS:_ Updates the progress of the countdown for the alarm. Used to synchronize the progress of the countdown with the one on the phone
 
-### 2.2.4 Testing Modes
+### 3.2.4 Testing Modes
 
 The app is designed to primarily store the sensor events in a buffer and only send them when the phone says it needs them. However, for testing purposes and shortage of time, the watch is now sending sensor event data continuously without interaction with the phone.
 
-### 2.2.6 Sensor Handling
+### 3.2.6 Sensor Handling
 
 The wear app has two modes of operation, Push or Pull.
 
-#### 2.2.6.1 Push Mode
+#### 3.2.6.1 Push Mode
 
 In this mode the watch continuously sends it's sensor events to the phone. This mode was intended to only be used for development.
 
 To set the watch to this mode set __ClientPaths.MODE_DEFAULT__ to __ClientPaths.MODE_PUSH__.
 
-#### 2.2.6.2 Pull Mode
+#### 3.2.6.2 Pull Mode
 
 In this mode the watch will store it's sensor events in a FIFO buffer. When the phone sends a command to retrieve the buffer, the watch will send it to the phone.
 
@@ -135,15 +135,15 @@ The watch will send its buffer each time it receives a message defined by __Clie
 
     RemoteSensorManager.getInstance().getBuffer();
 
-#### 2.2.6.3 Buffer
+#### 3.2.6.3 Buffer
 
 The buffer used with pull mode is an [Apache Commons CircularFifoBuffer](https://commons.apache.org/proper/commons-collections/javadocs/api-3.2.1/org/apache/commons/collections/buffer/CircularFifoBuffer.html). The buffer is of set size and should be tuned to work with the needs of the algorithm. As of now it is set to contain approximately three seconds worth of sensor events.
 
-### 2.2.7 Battery
+### 3.2.7 Battery
 
 As discussed above the battery consumption should decrease if the app is used with the pull mode instead of the push mode.
 
-## 2.3 Controller
+## 3.3 Controller
 
 This is a simplified sequence diagram for the Controller module. Each component will be explained further in this section.
 
@@ -158,12 +158,11 @@ In short, the controller module does the following:
 
 For the longer version, read on.
 
-### 2.3.1 Sensor System
+### 3.3.1 Sensor System
 
 Our architecture allows for multiple devices to send their sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithms and expand the SensorLocations and SensorDevices that are implemented.
 
 The following is a short description on the main components in regards to the sensor system. A more thorough guide is found in [2.4 How to Handle Sensor Data](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide#24-how-to-handle-sensor-data)
-
 
 A SensorSession object is composed of four components:
 
@@ -201,19 +200,19 @@ You send the data using EventBus, calling:
 
 Once you send this data, the algorithm will begin to use it to detect a fall. Make sure you have a good frequency sending data, but anything over 100Hz is not necessary.
 
-#### 2.3.1.3 Limitations in Android
+#### 3.3.1.3 Limitations in Android
 
 We have had some trouble receiving data at the requested rate from the android framework. This issue was most evident when the screen was turned off. Especially on the HTC One m8, sensor data frequency dropped to 3 readings per second when the screen was turned off. It's not something to work with in regards to fall detection. Please check the sensor frequency on the device you are developing on. You can simply do this by going to Controller.java class and change DBG_RATE to true. We were able to create a successful hack that restarts the sensor manager when the screen is turned off. [see 2.1.1.4 Broader Sensor Support](#2114-broader-sensor-support)  This helped for some of the other devices, including Samsung Note 3. Samsung Galaxy S3 was the most stable device that we had access to at the time of this project. For the watch part, both devices are stable recording sensor data from the system, even if the screen is turned off.
 
-### 2.3.2 Package System
+### 3.3.2 Package System
 
 The Controller class stores all sensor data objects incoming from all sensor sources connected to the system. In our current implementation, this would only include selected sensors from the phone and watch, but other devices could in theory be connected with some tweaking.
 
 A HashMap stores all the SensorData objects with it's SensorSession id in a HashMap. Every second the Controller packs the collected data for the past two seconds and sends it to the Algorithm. The first second is then deleted to save space, while all the new data are put in a new HashMap. This means that the algorithm will receive a new SensorData pack every second consisting of the last two seconds. It will be overlap. 
 
-### 2.3.3 Algorithm
+### 3.3.3 Algorithm
 **[see Chapter 4: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Algorithm)**
 
-## 2.4 Resources
+## 3.4 Resources
 
 This module handles all resources needed for both the application and watch, such as images, strings, dimensions etc. Since all modules have access to this one, much of the library dependencies are in the resources module build.gradle file.
