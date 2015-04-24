@@ -1,3 +1,27 @@
+## Content:
+
+###[2.1 MainActivity](#21-mainactivity)
+
+* **[2.1.1 AlarmFragment](#211-alarmfragment)**
+* **[2.1.2 AlarmView](#212-alarmview)**
+* **[2.1.3 Enable Advanced Mode](#213-enable-advanced-mode)**
+
+###[2.2 Wizard](#22-wizard)
+
+###[2.3 Advanced Mode](#23-advanced-mode)
+
+* **[2.3.1 Graph](#231-graph)**
+* **[2.3.2 Thresholds and Algorithms](#232-thresholds-and-algorithms)**
+* **[2.3.3 Recording and Record History](#233-recording-and-record-history)**
+* **[2.3.3.1 Sensor Receiving Server](#2331-sensor-receiving-server)**
+
+###[2.4 Sensor System](#24-sensor-system)
+
+* **[2.4.1 SensorSession](#241-sensorsession)**
+* **[2.4.2 SensorData](#242-sensordata)**
+
+-
+
 This Chapter will give an overview of how to use the different components in the application. You might want to read up on the Architecture of the application if you find things confusing. See [Chapter 3: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Architecture)
 
 ## 2.1 MainActivity
