@@ -1,8 +1,8 @@
-### 2.1.2 MainActivity
+This Chapter will give an overview of how to use the different components in the application. You might want to read up on the Architecture of the application if you find things confusing. See [Chapter 3: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Architecture)
 
-This is the main activity for the application, hence the name. It is the activity that is visible in the phones application drawer. It will only show the AlarmFragments content, though the layout will vary if you are in "Advanced Mode".
+## 2.1 MainActivity
 
-#### 2.1.2.1 AlarmFragment
+### 2.1.1 AlarmFragment
 
 The AlarmFragment is the only content that should be visible to the end user in our current implementation. The idea is that the user never actually uses the application, other than in case of a fall. The View is an AlarmView, and is made to show the two states that the user sees, either no alarm, or an alarm is about to go off:
 
@@ -11,7 +11,7 @@ The AlarmFragment is the only content that should be visible to the end user in 
 
 For future development, we think that  some sort of history or an activity log would greatly benefit the user. The user would then be able to see when alarms has gone off, an if the next of kin or caretaker has been notified or are on their way to help. 
 
-#### 2.1.2.2 AlarmView
+### 2.1.2 AlarmView
 
 We've created a simple custom View that incorporates an Alarm Timer and handles click events. The default colors used in our implementation have been selected with color blindness in mind.
 If you wish to add this view to your Activity, all you have to do is create a new AlarmView instance using:
@@ -52,16 +52,16 @@ the second is called AlarmListener:
         }
     });
 
-#### 2.1.2.3 Enable Advanced Mode
+### 2.1.3 Enable Advanced Mode
 
 You can enable Advanced Mode by clicking on the background **7 times in a row**. (This is the same way as other unlocking methods used by Google.) You enter the Advanced menu or disable Advanced Mode by clicking on the on the overflow menu in the top right corner, and choosing the desired action.
 
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_enabling_advanced_mode.png | height = 400px ]]
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_menu_with_advanced_mode.png | height = 400px ]]
 
-[See 2.1.4 Advanced Mode for more details](#214-advanced-mode)
+[See 2.3 Advanced Mode for more details](#23-advanced-mode)
 
-### 2.1.3 Wizard
+## 2.2 Wizard
 
 The WizardMain activity will open when the user starts the application for the first time. This wizard will help the user understand the concept and how the application works. It uses a ViewPager to show different Fragments as pages. 
 The fragment system used is customised for our wizard. We've created an abstract class called WizardTemplate which does some boilerplate code for us. Each of the wizard fragments needs to extend WizardTemplate and implement it's own init method.
@@ -76,21 +76,21 @@ As some of the pages are only designed in XML and does not need any additional l
 
     Fragment fragment = WizardXMLOnly.newInstance(WizardXMLOnly.class, R.layout.YOUR_XML_FILE_NAME, position);
 
-### 2.1.4 Advanced Mode
+## 2.3 Advanced Mode
 
 In Advanced Mode you're able to debug many things like, the retrieval of sensor data, change algorithms, change thresholds, record sensor data, turn alarm on or off, and force start the alarm. This mode has been very useful in both testing and developing the application. 
 
-#### 2.1.4.1 Graph
+### 2.3.1 Graph
 
 All connected sensors will be shown in the graph with their SensorSession id. More on the sensor system in 3.3.1. You can zoom in, zoom out and reset zoom.
 
-#### 2.1.4.2 Thresholds and Algorithms
+### 2.3.2 Thresholds and Algorithms
 
 In this view you can change the algorithm used for fall detection. You can change thresholds for the different parts of the algorithm as well.
 
 For future development, there should be a better system to include these algorithms and thresholds in this menu. Only the relevant thresholds should be shown to the selected algorithm.
 
-#### 2.1.4.3 Recording and Record History
+### 2.3.3 Recording and Record History
 
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_record.png | height = 400px ]]
 
@@ -122,7 +122,7 @@ The last 10 recordings are stored locally and are able to be re-sent if needed. 
 
 [[ https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/app_screen_record_history.png | height = 400px ]]
 
-##### 2.1.4.3.1 Sensor Receiving Server
+#### 2.3.3.1 Sensor Receiving Server
 
 A java server is developed to receive the sensor data. The server is kept in this repository: https://github.com/OleHalvor/GravityServer
 The main purpose of the server is to store the sensor recordings to files. The server also contains a class for parsing the data.
@@ -133,9 +133,9 @@ In addition to saving the files, the server shows some output when a file is rec
 
 The class "JsonParserFallData" in the server reads a file and prints out sensor values (or algorithm calculations) in a Microsoft Excel friendly way.
 
-## 2.3 Controller
+## 2.4 How to Handle Sensor Data
 
-#### 2.3.1.1 SensorSession
+### 2.4.1 SensorSession
 
 First, you need to create a SensorSession. A SensorSession object is composed of four components:
 * Unique id : String
@@ -210,7 +210,7 @@ for now only these sensor locations are accepted by our algorithm:
     SensorLocation.LEFT_PANT_POCKET
     SensorLocation.RIGHT_PANT_POCKET
 
-#### 2.3.1.2 SensorData
+### 2.4.2 SensorData
 
 Once you have created a session, you are ready to create and send sensor data. A SensorData object is composed of three components:
 * Sensor session: SensorSession
