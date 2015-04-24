@@ -16,7 +16,7 @@ Artificial neural networks(ANN) is inspired by biological neural networks. It of
 
 #### Adding sensors
 
-See [Connect a sensor](https://github.com/iverasp/project_gravity/wiki/Connect-a-sensor)
+[2.4 How to Handle Sensor Data](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide#24-how-to-handle-sensor-data)
 
 #### Adding algorithms
-See [How to add algorithms](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Algorithm#311-how-to-add-algorithms)
+See [How to add algorithms](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Algorithm#411-how-to-add-algorithms)
