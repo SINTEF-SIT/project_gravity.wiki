@@ -21,35 +21,15 @@ If you wish to run all algorithms you would for example write it like this:
 
 The algorithm is threshold based and calculates based on the data we receive from the magnetic field, rotation vector and the accelerometer. The data we get from the phone is the main part of the algorithm becauase the phone is more reliable than the watch.
 
-### 3.2.1 Thresholds
-
-#### 3.2.1.1 Phone
-
-Threshold based
-* Total acceleration = 11
-* Vertical acceleration = 9
-* verical/total = 0.5
-
-Pattern recognition
-* Pre impact = 1.5
-* impact = 1.5
-* post imapct = 6
-
-#### 3.2.1.2 Watch
-
-* Impact = 30
-* Fall duration = 170
-* Post-impact = 20
-
-### 3.2.2 Phone threshold algorithm
+### 3.2.1 Phone threshold algorithm
 
 The phone algorithm receives input data as a SensorAlgorithmPack and begins by unpacking it.
 
-#### 3.2.2.1 How it works
+#### 3.2.1.1 How it works
 
 The phone algorithm calculates total acceleration in all directions and vertical acceleration. If both are over a certain threshold we compare the two to see how much of the acceleration that is vertical.
 
-#### 3.2.2.2 Usage
+#### 3.2.1.2 Usage
 
     isFall(double x, double y, double tetaY, double z, double tetaZ);
 
@@ -73,7 +53,7 @@ Takes in the x, y and z acceleration and the angle of the phone in the z and y a
 
 These methods does only check one reading at a time, so if you are checking data for more than one point, you have to set it up in a loop.
 
-#### 3.2.2.3 Formulas
+#### 3.2.1.3 Formulas
 
 Basic Total Acceleration:
 
@@ -83,24 +63,24 @@ Vertical Acceleration:
 
 ![Vertical Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AV.gif)
 
-### 3.2.3 Phone Pattern recognition
+### 3.2.2 Phone Pattern recognition
 
 The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
 The pattern recognition starts by finding the global maxima and the three phases are divided based on that point.
 
-#### 3.2.3.1 Pre impact
+#### 3.2.2.1 Pre impact
 
 This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not. It this is true, it indicates a sudden increase in acceleration which might indicate a fall.
 
 	preImpactPattern(accelerometerData, index, iterations,maxAcceleration);
 
-#### 3.2.3.2 Impact
+#### 3.2.2.2 Impact
 
 This is from the maxima and a few measurements after. It checks whether there has been a decrease in acceleration from the maxima within a few measurements. If this is true, it indicates a sudden decrease in acceleration after the maxima. That would happen if you fall.
 
 	impactPattern(accelerometerData, index, iterations,maxAcceleration);
 
-#### 3.2.3.3 Post fall
+#### 3.2.2.3 Post fall
 
 This calculates from after the impact algorithm and at least 20 measurements after it. It calculates the average acceleration after the impact has occured. If you have been victim to a serious fall you would probably lie fairly still afterwards which means your average acceleration the next second would be low. However, if you are walking or running you will have a high average acceleration the second after the impact.
 
@@ -108,13 +88,13 @@ This calculates from after the impact algorithm and at least 20 measurements aft
 
 
 
-### 3.2.4 Watch threshold algorithm
+### 3.2.3 Watch threshold algorithm
 
-#### 3.2.4.1 How it works
+#### 3.2.3.1 How it works
 
 The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
 
-#### 3.2.4.2 Usage
+#### 3.2.3.2 Usage
 
 You call the isFall(long id, SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
 
@@ -131,18 +111,18 @@ The only other method in the threshold algorithm class is the
 method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
 
 
-#### 3.2.4.3 Formula
+#### 3.2.3.3 Formula
 Fall Index:
 
 ![Fall Index equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_FIi.gif)
 
-### 3.2.5 Watch pattern recognition algorithm
+### 3.2.4 Watch pattern recognition algorithm
 
-#### 3.2.5.1 How it works
+#### 3.2.4.1 How it works
 
 The algorithm gets a list of values for the acceleration of the watch in all directions in a span of atleast 50 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
 
-#### 3.2.5.2 Usage
+#### 3.2.4.2 Usage
 To use the algorithm for the watch, you call the isFall method and you need to input an ID as a long and a SensorAlgorithmPack, which consist of sensor data, like this:
 
     isFall(long id, SensorAlgorithmPack pack);
@@ -173,5 +153,25 @@ Takes in the double fallData and the int startIndex, and assigns them to the pri
 
 Used to get the values where they are needed in the patternRecognition-method.
 
-#### 3.2.5.3 Formula
-[see 3.2.4.3 Formula](#3243-formula)
+#### 3.2.4.3 Formula
+[see 3.2.3.3 Formula](#3243-formula)
+
+### 3.2.5 Thresholds
+
+#### 3.2.5.1 Phone
+
+Threshold based
+* Total acceleration = 11
+* Vertical acceleration = 9
+* verical/total = 0.5
+
+Pattern recognition
+* Pre impact = 1.5
+* impact = 1.5
+* post imapct = 6
+
+#### 3.2.5.2 Watch
+
+* Impact = 30
+* Fall duration = 170
+* Post-impact = 20
