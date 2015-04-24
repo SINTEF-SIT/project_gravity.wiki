@@ -154,7 +154,7 @@ Takes in the double fallData and the int startIndex, and assigns them to the pri
 Used to get the values where they are needed in the patternRecognition-method.
 
 #### 3.2.4.3 Formula
-[see 3.2.3.3 Formula](#3243-formula)
+[see 3.2.3.3 Formula](#3233-formula)
 
 ### 3.2.5 Thresholds
 
