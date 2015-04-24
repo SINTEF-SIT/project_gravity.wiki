@@ -1,19 +1,20 @@
 ## 4.1 Algorithm structure
 
-The algorithms needs to implement the interface AlgorithmInterface, which contains the method isFall(long id, SensorAlgorithmPack pack). The id is the current time in milliseconds and the pack is a collection of sensor data the algorithm is going to work with. The algorithms are called in the onEvent method in the AlgorithmMain class when a package is received. 
+The algorithms needs to implement the interface Algorithm, which contains the method isFall(long id, SensorAlgorithmPack pack). The id is the current time in milliseconds and the pack is a collection of sensor data the algorithm is going to work with. The algorithms are called in the onEvent method in the AlgorithmMain class when a package is received. 
 
 ### 4.1.1 How to add algorithms
+Add your new algorithm class to the enum AlgorithmsToChoose. To add an enum called for example "NewAlgorithmEnum" using an algorithm class named NewAlgorithmClass, you write this:
 
-Add the algorithm class in the enum AlgorithmsToChoose. To add an enum called all you would write it like this:
+    NewAlgorithmEnum(new NewAlgorithmClass());
 
-    All(new PatternRecognitionPhone(), new PatternRecognitionWatch());
+You have now attached the algorithm in the class NewAlgorithmClass to the enum NewAlgorithmEnum.  
 
-new PatternRecognitionPhone() and new PatternRecognitionWatch() are the algorithms that will run if you choose the All enum in onEvent(). 
+If you want to run NewAlgorithmClass, you have to set the algorithmChoice object in the onEvent() method in AlgorithmMain to the enum corresponding to the algorithm(s) you wish to run. 
 
-To choose which algorithm to run, you have to set the algorithmChoice object in onEvent() to the enum corresponding to the algorithm(s) you wish to run.
-If you wish to run all algorithms you would for example write it like this:
+If you wish to run NewAlgorithmClass you set the algorithmChoice object to the enum like this:
 
-    AlgorithmsToChoose algorithmChoice = AlgorithmsToChoose.All; 
+    AlgorithmsToChoose algorithmChoice = AlgorithmsToChoose.NewAlgorithmEnum;
+
 
 ## 4.2 Algorithms
 
