@@ -28,7 +28,7 @@ Alternatively you can clone it directly from Android Studio:
 
 ## 1.4 Import to Android Studio
 
-Open Android Studio, select from the menu, file -> import project, and select your cloned repository. This process should be straight forward. Please see [Chapter 2: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-Architecture) to understand the code structure and architecture.
+Open Android Studio, select from the menu, file -> import project, and select your cloned repository. This process should be straight forward. Please see [Chapter 3: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Architecture) to understand the code structure and architecture.
 
 ## 1.5 [Download APK](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/mobile-release.apk) 
 
