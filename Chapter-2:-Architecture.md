@@ -215,13 +215,13 @@ The RecordFragment class records sensor data and evaluations from the algorithms
 
 When you press record, the alarm function is turned off and the RecordFragment class starts listening on the bus. When you are done recording you need to manually activate the alarm-function again. This is done with a slider in the upper right corner of the advanded tab.
 
-The RecordFragment class listnes on the eventBus after two data types: RecordEventData and RecordAlgorithmData
+The RecordFragment class listnes on the eventBus on two data types: RecordEventData and RecordAlgorithmData
 
-RecordEventData is output from the currently running algorithm. They consist of calculations done within each algorithm. Each RecordEventData object consists of: 
+RecordEventData is output from the currently running algorithm. It consist of calculations done within each algorithm. Each RecordEventData object consists of: 
 1. SensorDataType. 
 2. Value 
 3. The current system time. 
-Examples of types are: "Total acceleration" and "Vertical acceleration". The data is put on the eventBus immidiately after the calculation is done
+Examples of types are: "Total acceleration" and "Vertical acceleration". The data is put on to the eventBus immidiately after the calculations are done
 
 RecordAlgorithmData is whether an algorithm returned "true" or "false" on a specific set of sensor data. The RecordAlgorithmData contains: 1. ID - which is the system time when the algorithm began to evaluete the specific sensor data. 2: Name - which algorithm did the evaluation. 3: isFall - whether this data in this algorithm was considered a fall. 4: - The time of the evaluation.
 
