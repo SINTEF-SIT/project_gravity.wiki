@@ -15,7 +15,11 @@ The user testing that has been done are acceptance testing with the customer, an
 ### 4.2.2 Test results
 
 ### 4.2.3 Analysis and graphs
-
+The recording of sensor data is described in 2.1.3.4.
+The “jsonParserFallData” class reads a json-file, and prints out Total acceleration and Vertical acceleration for the phone. This is printed out sequentially, with dividers between different types of values. “.” Are changed to “,” for better Excel interpretation. If there is watch data available, it gets printed after the phone values.
+Eksample of a graph: (Test case 1)
+[[http://i.imgur.com/MKV5tMd.png | height = 400px ]]
+Thresholds can then be set accordingly.
 
 ### 4.2.4 Videos
 
