@@ -71,7 +71,9 @@ The idea behind the pattern recognition algorithm is that it should return false
 The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
 The pattern recognition starts by finding the global maxima and the three phases are divided based on that point. The isFall() method of the patternRecognitionPhone is the main method of the algorithm and calls the other three algorithms which check upon their respective patterns.
 
+Here is a picture of the different fall phases:
 [[http://i.imgur.com/MKV5tMd.png | height = 400px ]]
+
 #### 4.2.2.1 Pre impact
 
 This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not. It this is true, it indicates a sudden increase in acceleration which might indicate a fall.
