@@ -160,7 +160,28 @@ For the longer version, read on.
 
 Our architecture allows for multiple devices to send their sensor data to our fall detection algorithm. You can attach your own devices to the system, and this section will show you how to do that. You are free to improve the algorithms and expand the SensorLocations and SensorDevices that are implemented.
 
-You create the sensor data object with the sensor data you get from the onSensorChanged() (See android.hardware.SensorEventListener), event.values. You can either choose to use a clean wrapper class for the float[] value, SensorDataObject, or one of it's subclasses:
+The following is a short description on the main components in regards to the sensor system. A more thorough guide is found in [Chapter 2](http://).
+
+A SensorSession object is composed of four components:
+
+Unique id : String
+Sensor type: int
+Sensor device: SensorDevice
+Sensor location: SensorLocation
+and looks like this:
+
+     new SensorSession(id, type, device, location);
+
+A SensorData object is composed of three components:
+
+Sensor session: SensorSession
+Data: SensorDataObject
+Time captured: long (milliseconds since 1970)
+and looks like this:
+
+    new SensorData(session, data, time);
+
+You create the sensor data object with the sensor data you get from the onSensorChanged() (See android.hardware.SensorEventListener), event.values. You can either choose to use a simple wrapper class for the float[] value, SensorDataObject, or one of it's subclasses:
 
     AccelerometerData.class
     GravityData.class
@@ -170,9 +191,10 @@ You create the sensor data object with the sensor data you get from the onSensor
     RotationVector.class
     SensorDataObject.class
 
+
 You send the data using EventBus, calling:
 
-    EventBus.getDefault().post(sensordata);
+    EventBus.getDefault().post(SensorData.class);
 
 Once you send this data, the algorithm will begin to use it to detect a fall. Make sure you have a good frequency sending data, but anything over 100Hz is not necessary.
 
