@@ -155,7 +155,9 @@ The server listenes on a given port, and everything that comes in is saved to a 
 
 In addition to saving the files, the server shows some output when a file is received. This is used to debug or for statistics. The info showed contains: ID and NR of the fall, whether it was a fall(true) or not(false), the size of the sensor data arrays and the length of the recording.
 
-The class "JsonParserFallData" in the server reads a file and prints out sensor values (or algorithm calculations) sequentially after type. The beginning of a new type is marked with "------------TYPE----------"
+The class "JsonParserFallData" in the server reads a file and prints out sensor values (or algorithm calculations) sequentially after type. The beginning of a new type is marked with "------------TYPE----------". “.” Are changed to “,” for better Excel interpretation. If there is watch data available, it gets printed after the phone values.
+Since the files contains timestamps of both algorithm evaluations and of sensor data readings, it’s possible to check exactly what sensor reading caused a fall to be detected. However, we did this manually by looking directly on the graphs maxima.
+
 
 ## 2.4 How to Handle Sensor Data
 
