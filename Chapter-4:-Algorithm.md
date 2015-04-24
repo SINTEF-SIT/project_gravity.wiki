@@ -65,7 +65,7 @@ These methods does only check one reading at a time, so if you are checking data
 
 ### 4.2.2 Phone Pattern recognition
 
-#### How it works
+#### 4.2.2.1 How it works
 The idea behind the pattern recognition algorithm is that it should return false on several ADL's that the phone threshold algorithm will think is a fall. therefore, the first thing the pattern recognition algorithm does is call the isFall() method of phoneThreshold to see whether it might be a fall first.
  
 The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
@@ -74,21 +74,25 @@ The pattern recognition starts by finding the global maxima and the three phases
 Here is a picture of the different fall phases:
 [[http://i.imgur.com/MKV5tMd.png | height = 400px ]]
 
-#### 4.2.2.1 Pre impact
+#### 4.2.2.2 Formula
+All acceleration calculations the pattern recognition algorithm does is calculated using the total acceleration formula: 
+![Basic Total Acceleration equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_AT.gif)
 
-This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not. It this is true, it indicates a sudden increase in acceleration which might indicate a fall.
+#### 4.2.2.3 Pre impact
+
+This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not by starting at the maxima and iterating 5 measuremnts backwards in time. if there is a point that is low enough compared to the maxima it indicates a sudden increase in acceleration which might indicate a fall.
 
 	preImpactPattern(accelerometerData, index, iterations,maxAcceleration);
 
-#### 4.2.2.2 Impact
+#### 4.2.2.4 Impact
 
-This is from the maxima and a few measurements after. It checks whether there has been a decrease in acceleration from the maxima within a few measurements. If this is true, it indicates a sudden decrease in acceleration after the maxima. That would happen if you fall.
+This is from the maxima and a few measurements after. It checks whether there has been a decrease in acceleration from the maxima and five measurements after it. If there is a point where the difference between the maxima and the point after is large enough, it indicates a sudden decrease in acceleration after the maxima which would happen if you fall.
 
 	impactPattern(accelerometerData, index, iterations,maxAcceleration);
 
-#### 4.2.2.3 Post fall
+#### 4.2.2.5 Post fall
 
-This calculates from after the impact algorithm and at least 20 measurements after it. It calculates the average acceleration after the impact has occured. If you have been victim to a serious fall you would probably lie fairly still afterwards which means your average acceleration the next second would be low. However, if you are walking or running you will have a high average acceleration the second after the impact.
+This calculates from after the impact algorithm and at least 20 measurements after it. It calculates the average  total acceleration after the impact has occured. If you have been victim to a serious fall you would probably lie fairly still afterwards which means your average acceleration the next second would be low. However, if you are walking or running you will have a high average acceleration the second after the impact.
 
 	postImpactPattern(accelerometerData, index+iterations);
 
