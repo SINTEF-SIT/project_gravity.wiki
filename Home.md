@@ -8,12 +8,13 @@ The  main  theme  of  this project  is  to create an open source fall detection 
 
 The application is developed using the Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
 
-##### [Chapter 1: Setup](https://github.com/iverasp/project_gravity/wiki/Chapter-1:-Setup)
-##### [Chapter 2: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-Architecture)
-##### [Chapter 3: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Algorithm)
-##### [Chapter 4: Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Testing)
-##### [Chapter 5: Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Expansion-possibilities)
-##### [Chapter 6: Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-6:-Libraries)
+##### [Chapter 1: Getting Started](https://github.com/iverasp/project_gravity/wiki/Chapter-1:-Getting-Started)
+##### [Chapter 2: User Guide](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide)
+##### [Chapter 3: Architecture](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Architecture)
+##### [Chapter 4: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Algorithm)
+##### [Chapter 5: Testing](https://github.com/iverasp/project_gravity/wiki/Chapter-5:-Testing)
+##### [Chapter 6: Expansion possibilities](https://github.com/iverasp/project_gravity/wiki/Chapter-6:-Expansion-possibilities)
+##### [Chapter 7: Libraries](https://github.com/iverasp/project_gravity/wiki/Chapter-7:-Libraries)
 <!--
 ##### [Download Research Paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
 -->
