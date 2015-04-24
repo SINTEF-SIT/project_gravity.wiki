@@ -11,7 +11,7 @@
 * **[2.1.2 MainActivity](#212-mainactivity)**
 * **[2.1.2.1 AlarmFragment](#2121-alarmfragment)**
 * **[2.1.2.2 AlarmView](#2122-alarmview)**
-* **[2.1.2.3 Enabling Advanced Mode](#2123-enabling-advanced-mode)**
+* **[2.1.2.3 Enable Advanced Mode](#2123-enable-advanced-mode)**
 * **[2.1.3 Wizard](#213-wizard)**
 * **[2.1.4 Advanced Mode](#214-advanced-mode)**
 * **[2.1.4.1 Graph](#2141-graph)**
@@ -167,7 +167,7 @@ the second is called AlarmListener:
         }
     });
 
-#### 2.1.2.3 Enabling Advanced Mode
+#### 2.1.2.3 Enable Advanced Mode
 
 You can enable Advanced Mode by clicking on the background **7 times in a row**. (This is the same way as other unlocking methods used by Google.) You enter the Advanced menu or disable Advanced Mode by clicking on the on the overflow menu in the top right corner, and choosing the desired action.
 
