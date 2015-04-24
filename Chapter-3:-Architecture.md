@@ -4,18 +4,18 @@ The application is divided into 4 different modules: mobile, watch, controller, 
 
 As you can see in the diagram above, both the phone and the watch have access to the same classes, but for the watch, it's main advantage is mainly the Constants and POJO's classes. In that way, we get a standardised sensor data system for both the phone and watch
 
-## 2.1 Mobile
+## 3.1 Mobile
 
 This module includes all Android related code to build the phone application. It consists of three Activities, namely MainActivity, AdvancedActivity, and WizardMain, and two android Services, MainService and WearDataReceiver. (See AndroidManifest.xml for more details). All components pertaining to the phone application will be discussed in this chapter. We'll start with the MainService class.
 
-### 2.1.1 MainService
+### 3.1.1 MainService
 
 This service is automatically stared at boot and is always running, therefore it is the part of the application that connects everything together. The service listens for falls detected, handles the core logic of alarm states and notifications. 
 
-#### 2.1.1.1 Notification
+#### 3.1.1.1 Notification
 The default notification is a persistent notification with a small icon and the simple text "Detecting". Once a fall i detected, the notification text changes to "Waiting to send alarm…" and a progress line is added to show the remaining time before an alarm is sent. The user can click on the notification in this state, which will start the application and allow the user to turn the alarm off. The notification text will also change if the alarm has been sent or cancelled, but will always return to it's default state after 5 seconds. 
 
-#### 2.1.1.2 Notification/Alarm States
+#### 3.1.1.2 Notification/Alarm States
 The following image, represents the different alarm states that the application is in. Each time a cycle has ended (in the END state), it will start a new cycle after 5 seconds at the START state.
 
 ![State](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/state.png)
@@ -27,7 +27,7 @@ In the MainService class you can find the following enum that represents the dif
         PENDING, TIMER_RUNNING, TIMER_CANCELLED, ALARM_SENT,
     }
 
-#### 2.1.1.3 Fall Detection Response
+#### 3.1.1.3 Fall Detection Response
 
 Whenever a fall is detected by the algorithm, an EventType.FALL_DETECTED is posted to the EventBus. Any part of the app can respond to this event in the way they want, but at this point in the implementation, only the MainService explicitly listens for that EventType. When the service receives an EventType.FALL_DETECTED, it changes state, as seen in the state diagram, which in turn updates the notification and starts the alarm logic. A new EventType.START_ALARM is posted to the EventBus, which notifies mobile and wear components that handles the alarm views.
 
@@ -58,19 +58,21 @@ We have some constants that handles the time aspect of the alarm:
 
 The user is allowed to turn off the alarm within 60 seconds. After the 60 seconds, a caretaker and a next of kin will be notified. In our current implementation, only the next of kin is contacted, calling the person with speaker turned on. This code is found in AlarmFragment.
 
-#### 2.1.1.4 Broader Sensor Support
+#### 3.1.1.4 Broader Sensor Support
 
 Although sensor frequency is stable on Samsung Galaxy S3, there are many devices that are unstable. For this reason, the service also creates a [WakeLock](http://developer.android.com/reference/android/os/PowerManager.WakeLock.html) that will force the device to stay on at the level that was requested when the wake lock was created. The service then listens for Intent.ACTION_SCREEN_OFF (events created by the Android system each time the screen has turned off), and restarts the phones sensor manager. This has been proven helpful on a few devices, including the Samsung Galaxy Note 3. See ["Getting Android Sensor Events While The Screen is Off"](http://nosemaj.org/android-persistent-sensors) for more information. To our knowledge, this addition has no negative impact on devices where sensor frequency is already stable. 
 
-#### 2.1.1.5 BootReceiver
+#### 3.1.1.5 BootReceiver
 
 This is not part of the service, but it starts the service when it receives an Intent with action: "android.intent.action.BOOT_COMPLETED". (See AndroidManifest.xml in the mobile module)
 
-### 2.1.2 MainActivity
+### 3.1.2 MainActivity
 
 This is the main activity for the application, hence the name. It is the activity that is visible in the phones application drawer. It will only show the AlarmFragments content, though the layout will vary if you are in "Advanced Mode".
 
-## 2.2 Wear
+For more information see [2.1 MainActivity](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide#21-mainactivity)
+
+## 3.2 Wear
 
 The watch application is simple in that it does not interact that much with the user, does not run any algorithm and does not communicate with anything but the phone.
 
@@ -210,7 +212,7 @@ The Controller class stores all sensor data objects incoming from all sensor sou
 A HashMap stores all the SensorData objects with it's SensorSession id in a HashMap. Every second the Controller packs the collected data for the past two seconds and sends it to the Algorithm. The first second is then deleted to save space, while all the new data are put in a new HashMap. This means that the algorithm will receive a new SensorData pack every second consisting of the last two seconds. It will be overlap. 
 
 ### 2.3.3 Algorithm
-**[see Chapter 3: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-3:-Algorithm)**
+**[see Chapter 4: Algorithm](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Algorithm)**
 
 ## 2.4 Resources
 
