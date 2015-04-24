@@ -43,6 +43,7 @@ Vertical Acceleration:
     isFall(double x, double y, double tetaY, double z, double tetaZ);
 
 Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns a boolean value of whether the values of the two formulas are over the threshold.
+This is the main fall detection method in the phone threshold algorithm. All the methods mentioned underneath is used by isFall() and compared to their thresholds.
 
     isPhoneVertical(double priorAngle, double postAngle);
 
@@ -64,9 +65,13 @@ These methods does only check one reading at a time, so if you are checking data
 
 ### 4.2.2 Phone Pattern recognition
 
+#### How it works
+The idea behind the pattern recognition algorithm is that it should return false on several ADL's that the phone threshold algorithm will think is a fall. therefore, the first thing the pattern recognition algorithm does is call the isFall() method of phoneThreshold to see whether it might be a fall first.
+ 
 The pattern recognition algorithm on the phone is divided into three parts. The pre impact-, impact- and post impact algorithm.
-The pattern recognition starts by finding the global maxima and the three phases are divided based on that point.
+The pattern recognition starts by finding the global maxima and the three phases are divided based on that point. The isFall() method of the patternRecognitionPhone is the main method of the algorithm and calls the other three algorithms which check upon their respective patterns.
 
+[[http://i.imgur.com/MKV5tMd.png | height = 400px ]]
 #### 4.2.2.1 Pre impact
 
 This phase is up to the maxima. It checks whether there has been a substantial increase in acceleration up to the maxima or not. It this is true, it indicates a sudden increase in acceleration which might indicate a fall.
