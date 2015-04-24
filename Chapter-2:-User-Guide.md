@@ -122,17 +122,17 @@ The software supports recording of sensor data. This is found in the "record" ta
 The purpose of this is to analyze data from falls to optimize (or debug) the algorithms and/or thresholds.
 The RecordFragment class records sensor data and evaluations from the algorithms. These objects are put in a json-file, and sent to a server.
 
-When you press record, the alarm function is turned off and the RecordFragment class starts listening on the bus. When you are done recording you need to manually activate the alarm-function again. This is done with a slider in the upper right corner of the advanded tab.
+When you press record, the alarm function is turned off and the RecordFragment class starts listening on the bus. When you are done recording you need to manually activate the alarm-function again. This is done with a slider in the upper right corner of the advanced tab.
 
-The RecordFragment class listnes on the eventBus on two data types: RecordEventData and RecordAlgorithmData
+The RecordFragment class listens on the eventBus on two data types: RecordEventData and RecordAlgorithmData
 
 RecordEventData is output from the currently running algorithm. It consist of calculations done within each algorithm. Each RecordEventData object consists of: 
 1. SensorDataType. 
 2. Value 
 3. The current system time. 
-Examples of types are: "Total acceleration" and "Vertical acceleration". The data is put on to the eventBus immidiately after the calculations are done
+Examples of types are: "Total acceleration" and "Vertical acceleration". The data is put on to the eventBus immediately after the calculations are done
 
-RecordAlgorithmData is whether an algorithm returned "true" or "false" on a specific set of sensor data. The RecordAlgorithmData contains: 1. ID - which is the system time when the algorithm began to evaluete the specific sensor data. 2: Name - which algorithm did the evaluation. 3: isFall - whether this data in this algorithm was considered a fall. 4: - The time of the evaluation.
+RecordAlgorithmData is whether an algorithm returned "true" or "false" on a specific set of sensor data. The RecordAlgorithmData contains: 1. ID - which is the system time when the algorithm began to evaluate the specific sensor data. 2: Name - which algorithm did the evaluation. 3: isFall - whether this data in this algorithm was considered a fall. 4: - The time of the evaluation.
 
 Since the algorithms are connected in a chain, the "ID" field of the RecordAlgorithmData is used to follow a specific set of sensor data throughout the algorithms. If all the algorithms return "true" - it is considered a fall. If one algorithms returns "false" the set of sensor data is discarded - and no more algorithms will evaluate them.
 
