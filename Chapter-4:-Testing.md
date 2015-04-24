@@ -25,6 +25,6 @@ The Y-axis is m/s^2   and  The X-axis is the sequential number of the sensor rea
 
 ### 4.2.4 Videos
 
-Test cases (published on YouTube)
+Most of the test cases used was filmed and published on youtube.
 
 [![Test cases](http://img.youtube.com/vi/akkzaAUSc6I/0.jpg)](http://www.youtube.com/watch?v=akkzaAUSc6I)
