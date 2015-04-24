@@ -95,6 +95,12 @@ This calculates from after the impact algorithm and at least 20 measurements aft
 
 The algorithm gets a list of acceleration data from the watch in all directions. This should be atleast 20 readings at the time to get a reliable result. It calculates the sum of the accelerations and checks if they are over a certain threshold, and gives a boolean value based on this.
 
+##### 3.2.3.1.1 Formula
+Fall Index:
+
+![Fall Index equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_FIi.gif)
+
+
 #### 3.2.3.2 Usage
 
 You call the isFall(long id, SensorAlgorithmPack pack) method to use the algorithm, and it returns a true or false value based on the formula and thresholds.
@@ -111,17 +117,15 @@ The only other method in the threshold algorithm class is the
 
 method, which takes in the accelerometer data and starting position in the list, and then calculates the fall index based on the formula below. It works the same way as in pattern recognition, except it does not check where there could be a fall.
 
-
-#### 3.2.3.3 Formula
-Fall Index:
-
-![Fall Index equation](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/equation_FIi.gif)
-
 ### 3.2.4 Watch pattern recognition algorithm
 
 #### 3.2.4.1 How it works
 
 The algorithm gets a list of values for the acceleration of the watch in all directions in a span of atleast 50 readings, and calculates whether the sum of the accelerations are over a certain threshold. If the sum is over a certain threshold, it will return true, to say that this was a fall, and false if it was under the threshold that is considered the minimum for it to be a fall. 
+
+
+##### 3.2.4.1.1 Formula
+[see 3.2.3.1.1 Formula](#32311-formula)
 
 #### 3.2.4.2 Usage
 To use the algorithm for the watch, you call the isFall method and you need to input an ID as a long and a SensorAlgorithmPack, which consist of sensor data, like this:
@@ -153,9 +157,6 @@ Takes in the double fallData and the int startIndex, and assigns them to the pri
 `getFallData()`
 
 Used to get the values where they are needed in the patternRecognition-method.
-
-#### 3.2.4.3 Formula
-[see 3.2.3.3 Formula](#3233-formula)
 
 ### 3.2.5 Thresholds
 
