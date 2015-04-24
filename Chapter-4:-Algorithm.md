@@ -45,10 +45,6 @@ Vertical Acceleration:
 Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns a boolean value of whether the values of the two formulas are over the threshold.
 This is the main fall detection method in the phone threshold algorithm. All the methods mentioned underneath is used by isFall() and compared to their thresholds.
 
-    isPhoneVertical(double priorAngle, double postAngle);
-
-Takes in the angle before and after the fall, and returns true if the phone is horizontal compared to before, to indicate if the person is laying down now. It returns a boolean value
-
     verticalComparedToTotal(double vertical, double total);
 
 Takes in the vertical and total acceleration, and returns the ratio between the vertical and the total acceleration as a double value.
@@ -59,7 +55,7 @@ Takes in the acceleration in the x, y and z axis and returns the total accelerat
 
     verticalAcceleration(double x, double y, double tetaY, double z, double tetaZ);
 
-Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value.
+Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value. To see how the angle of the phone is computed, see [the android documentation for sensor data](http://developer.android.com/reference/android/hardware/SensorManager.html#getOrientation%28float[],%20float[]%29)
 
 These methods does only check one reading at a time, so if you are checking data for more than one point, you have to set it up in a loop.
 
