@@ -55,7 +55,7 @@ Takes in the acceleration in the x, y and z axis and returns the total accelerat
 
     verticalAcceleration(double x, double y, double tetaY, double z, double tetaZ);
 
-Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value. To see how the angle of the phone is computed, see [the android documentation for sensor data](http://developer.android.com/reference/android/hardware/SensorManager.html#getOrientation%28float[],%20float[]%29)
+Takes in the x, y and z acceleration and the angle of the phone in the z and y axis, and returns the vertical acceleration as a double value. To see how the angle of the phone is computed, see [the android documentation for sensor data.](http://developer.android.com/reference/android/hardware/SensorManager.html#getOrientation%28float[],%20float[]%29)
 
 These methods does only check one reading at a time, so if you are checking data for more than one point, you have to set it up in a loop.
 
