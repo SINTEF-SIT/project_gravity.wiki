@@ -35,7 +35,7 @@
 -
 ## Class Diagram
 
-[[https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/class_diagram.png]](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/class_diagram.png)
+[[https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/class_diagra.png]](https://raw.githubusercontent.com/iverasp/project_gravity/master/wiki_resources/class_diagram.png)
 
 The application is divided into 4 different modules: mobile, watch, controller, and resources. This diagram shows the dependencies:
 
