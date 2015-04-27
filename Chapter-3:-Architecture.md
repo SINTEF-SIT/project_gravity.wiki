@@ -2,7 +2,7 @@
 
 ###[3.1 Mobile](#31-mobile)
 
-* **[3.1.1 MainService](#311-mainservice)**
+* **[3.1.1 AlarmService](#311-alarmservice)**
 * **[3.1.1.1 Notification](#3111-notification)**
 * **[3.1.1.2 Notification/Alarm States](#3112-notification/alarmstates)**
 * **[3.1.1.3 Fall Detection Response](#3113-fall-detection-response)**
@@ -45,9 +45,9 @@ As you can see in the diagram above, both the phone and the watch have access to
 
 ## 3.1 Mobile
 
-This module includes all Android related code to build the phone application. It consists of three Activities, namely MainActivity, AdvancedActivity, and WizardMain, and two android Services, MainService and WearDataReceiver. (See AndroidManifest.xml for more details). All components pertaining to the phone application will be discussed in this chapter. We'll start with the MainService class.
+This module includes all Android related code to build the phone application. It consists of three Activities, namely MainActivity, AdvancedActivity, and WizardMain, and two android Services, AlarmService and EndpointMobile. (See AndroidManifest.xml for more details). All components pertaining to the phone application will be discussed in this chapter. We'll start with the MainService class.
 
-### 3.1.1 MainService
+### 3.1.1 AlarmService
 
 This service is automatically started at boot and is always running, therefore it is the part of the application that connects everything together. The service listens for falls detected, handles the core logic of alarm states and notifications. 
 
@@ -63,7 +63,7 @@ The following image, represents the different alarm states that the application 
 In the MainService class you can find the following enum that represents the different states:
 
     public enum TimerState {
-        PENDING, TIMER_RUNNING, TIMER_CANCELLED, ALARM_SENT,
+        PENDING, RUNNING, CANCELLED, ALARM,
     }
 
 #### 3.1.1.3 Fall Detection Response
@@ -139,8 +139,6 @@ The communication consists of both Messages and Data Items. __DataItem__ is used
 
 The following messages are used to control the remote events on the phone or watch
 
-- _START_MEASUREMENT:_ Triggers the watch to start collecting sensor events
-- _STOP_MEASUREMENT_: Trigger the watch to stop collecting sensor events
 - _MODE_PULL:_ Sets the watch to only send sensor events when asked for it
 - _MODE_PUSH:_ Sets the watch to continuously send sensor events
 - _START_PUSH:_ Used in conjuncture with MODE_PUSH and triggers the watch to send its sensor event buffer
