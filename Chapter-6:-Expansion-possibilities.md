@@ -19,3 +19,15 @@ See [2.4 How to Handle Sensor Data](https://github.com/iverasp/project_gravity/w
 
 #### Adding algorithms
 See [4.1.1 How to add algorithms](https://github.com/iverasp/project_gravity/wiki/Chapter-4:-Algorithm#411-how-to-add-algorithms)
+
+#### Sensor pulling
+
+##### Battery consumption considerations
+Continuously pulling data from the sensors in real-time results in a battery life-time of no more than a couple of hours. To circumvent this problem we need to let the sensors accumulate the recorded sensor events without notifying the app for a set period of time.
+
+The sensor events are stored in a hardware FIFO-stack. When the set latency runs out the stack reports its data through the HAL (Hardware abstraction layer), waking up the Soc (System on Chip, i.e. the main processor).
+
+##### Report latency and event frequency
+A higher report latency (greater amount of events stored in the FIFO-stack) results in the SoC being able to be in suspend mode for a greater amount of time, thus saving power. The maximum latency is determined by the size of the FIFO-stack and the requirements of the algorithm in use (how often it needs new sensor events).
+
+As of now the decided report latency is 60 seconds and an event frequency of 50Hz. These figures are taken from "The Android Documentation on Batching" and from research into existing fall detection algorithms. Further real-life testing of the product needs to be carried out before we can argue that these are the correct figures for our situation. We also need to consult with our customer in order to confirm that this will lead to an acceptable product.
