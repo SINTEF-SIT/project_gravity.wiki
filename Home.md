@@ -6,7 +6,7 @@
 
 The  main  theme  of  this project  is  to create an open source fall detection system using an Android phone and watch. We have made fall detection more reliable using Threshold and Pattern Recognition algorithms on both devices. Other goals include the use of multiple algorithms and refine the detection system.
 
-The application is developed using the Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
+The application is developed mainly for Samsung Galaxy S3 with Android 4.3 and the LG G Watch R with Android 5.0. You can [see tested devices](https://github.com/iverasp/project_gravity/wiki/Tested-Devices) for a complete list.
 
 ##### [Chapter 1: Getting Started](https://github.com/iverasp/project_gravity/wiki/Chapter-1:-Getting-Started)
 ##### [Chapter 2: User Guide](https://github.com/iverasp/project_gravity/wiki/Chapter-2:-User-Guide)
