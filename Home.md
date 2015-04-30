@@ -21,7 +21,7 @@ The application is developed mainly for Samsung Galaxy S3 with Android 4.3 and t
 
 ##### Contributors
 
-*Sam Mathias Weggersen
+* Sam Mathias Weggersen
 
 ##### License
 
