@@ -18,6 +18,11 @@ The application is developed mainly for Samsung Galaxy S3 with Android 4.3 and t
 <!--
 ##### [Download Research Paper](https://github.com/iverasp/project_gravity/raw/master/wiki_resources/paper167.pdf)
 -->
+
+##### Contributors
+
+*Sam Mathias Weggersen
+
 ##### License
 
 This entire project is Open Source. The code is licensed under the [Apache License](https://www.apache.org/licenses/)
