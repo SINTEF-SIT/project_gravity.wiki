@@ -155,7 +155,7 @@ The test results showed that the system had a success rate of over 70% for the p
 |                  | Fall cases | ADLs |
 |------------------|------------|------|
 | Success rate (%) | 73.3       | 75   |
-| Fail rate (%)    | 26.7       |      |
+| Fail rate (%)    | 26.7       | 25   |
 
 ### 5.2.3 Analysis and graphs
 
