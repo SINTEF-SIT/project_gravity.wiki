@@ -152,7 +152,8 @@ The test cases were:
 There were performed 3 attempts for each test case. They were done as can be seen in the video section, by a 22 year old male with a height of 185 cm, mass of 75kg. 
 
 The test results showed that the system had a success rate of over 70% for the performed tests.
-| Results          | Fall cases | ADLs |
+
+|                  | Fall cases | ADLs |
 |------------------|------------|------|
 | Success rate (%) | 73.3       | 75   |
 | Fail rate (%)    | 26.7       | 25   |
