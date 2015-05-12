@@ -57,8 +57,105 @@ The test cases were:
 | Additional details | Falling of a chair: sitting on edge and slipping off |
 | Expected result    | Fall detected, alarm triggered, deactivation screen view   |
 
+| Case name/number   | 8. Self tripping                                         |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | Forward                                                  |
+| Additional details | Walking and self-trip                               |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 9. Falling backwards against wall                        |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | Backwards                                                |
+| Additional details | Backward fall at the base of a wall                      |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 10. Falling left                                         |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | Sideways, broken                                         |
+| Additional details | Faint fall left with knee flexioned                      |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 11. Falling backwards/left                               |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | backwards, broken                                        |
+| Additional details | Fall backwards and turn to the left side                 |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 12. Falling and standing up immediately                            |
+|--------------------|--------------------------------------------------------------------|
+| Type of fall       | forward                                                            |
+| Additional details | The person has stood up, and does not need assistance getting help |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view           |
+
+| Case name/number   | 14. Falling backwards/right                              |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | backwards, broken                                        |
+| Additional details | Fall backwards and turn to the right side                |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 15. Sitting down without falling                                 |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Sit down slowly                                                  |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 16. Sitting down quickly                                         |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Sitting down                                                     |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 17.Walking without falling                                       |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Walking quickly for about 10 meters                              |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 18. Running without falling                                      |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Jogging about 10 meters                                          |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 19. Turning around/changing direction                            |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Quickly turn 360 degrees (or more)                               |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 20. Falling while talking on the phone                           |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | Sideways                                                         |
+| Additional details | Phone in hand                                                    |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 21. Crouching and tieing shoes                                   |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Tying shoes (going on the knees to do so)                        |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 22. Elevator                                                     |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Riding an elevator from the 5th floor to 0 and back              |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
+| Case name/number   | 23. Stairs                                                       |
+|--------------------|------------------------------------------------------------------|
+| Type of fall       | No fall                                                          |
+| Additional details | Going down and up stairs (around 10 steps)                       |
+| Expected result    | Fall not detected, alarm not set off, call screen not activated. |
+
 
 ### 5.2.2 Test results
+There were performed 3 attempts for each test case. They were done as can be seen in the video section, by a 22 year old male with a height of 185 cm, mass of 75kg. 
+
+The test results showed that the system had a success rate of over 70% for the performed tests.
+|                  | Fall cases | ADLs |
+|------------------|------------|------|
+| Success rate (%) | 73.3       | 75   |
+| Fail rate (%)    | 26.7       |      |
 
 ### 5.2.3 Analysis and graphs
 
