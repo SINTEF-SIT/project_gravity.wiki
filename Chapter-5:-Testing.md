@@ -1,16 +1,26 @@
 ## 5.1 Non-physical testing
 
 ### 5.1.1 Software testing
-There are some basic unit tests implemented. They mostly cover the algorithms. The tests consists of running the algorithms with manualy generated sensor values, which always will return either true or false.
+There are some basic unit tests implemented. They mostly cover the algorithms. The tests consists of running the algorithms with manually generated sensor values, which always will return either true or false.
 
-There are some integration test cases, which simulates: sensor data comming from the sensor, going through the bus, evaluation by the algorithm, and returning true or false to the bus.
+There are some integration test cases, which simulates: sensor data coming from the sensor, going through the bus, evaluation by the algorithm, and returning true or false to the bus.
 
 ### 5.1.2 User testing
 The user testing that has been done are acceptance testing with the customer, and usability testing with a group of test persons.
 
 ## 5.2 Physical testing
-
+The physical testing was done as a series of tests where different cases were tested to see how the system responded.  
 ### 5.2.1 Test cases
+The cases that were used for the project consisted of two types of cases. The two types were fall cases and Activities of daily living cases (ADL). For the fall cases some sort of fall was performed to hopefully trigger the alarm. For the ADLs a daily activity was performed hopefully not triggering the alarm.
+
+The test cases were:
+
+| Case name/number   | Normal fall                                               |   |
+|--------------------|-----------------------------------------------------------|---|
+| Type of fall       | Forward, broken                                           |   |
+| Additional details | #F1: Faint fall forward, flexed knees with knee flexioned |   |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view  |   |
+
 
 ### 5.2.2 Test results
 
