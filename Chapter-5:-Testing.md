@@ -15,11 +15,47 @@ The cases that were used for the project consisted of two types of cases. The tw
 
 The test cases were:
 
-| Case name/number   | Normal fall                                               |   
+| Case name/number   | 1. Normal fall                                               |   
 |--------------------|-----------------------------------------------------------|
 | Type of fall       | Forward, broken                                           |   
-| Additional details | #F1: Faint fall forward, flexed knees with knee flexioned |  
+| Additional details | Faint fall forward, flexed knees with knee flexioned |  
 | Expected result    | Fall detected, alarm triggered, deactivation screen view  | 
+
+| Case name/number   | 2. Falling backwards                                           |
+|--------------------|----------------------------------------------------------------|
+| Type of fall       | Backwards, broken                                              |
+| Additional details | Faint fall backwards with a round back and knee flexioned |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view       |
+
+| Case name/number   | 3. Step down from platform                               |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | Forward                                                  |
+| Additional details | #F2: Step down from platform                             |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 4. Falling backwards, failing to sit down                             |
+|--------------------|-----------------------------------------------------------------------|
+| Type of fall       | Backwards, unbroken                                                   |
+| Additional details | Backward sitting-on-empty on the floor, no arm use, no step back |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view              |
+
+| Case name/number   | 5. Falling sideways to wall, clock-side                  |
+|--------------------|----------------------------------------------------------|
+| Type of fall       | Backwards, unbroken                                      |
+| Additional details | Side fall to the left landing at the base of a wall |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view |
+
+| Case name/number   | 6. Falling sideways to wall, away from clock-side          |
+|--------------------|------------------------------------------------------------|
+| Type of fall       | sideways, away from clock-side                             |
+| Additional details | Side fall to the right landing at the base of a wall |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view   |
+
+| Case name/number   | 7. Falling from a sitting position                         |
+|--------------------|------------------------------------------------------------|
+| Type of fall       | Sideways                                                   |
+| Additional details | Falling of a chair: sitting on edge and slipping off |
+| Expected result    | Fall detected, alarm triggered, deactivation screen view   |
 
 
 ### 5.2.2 Test results
