@@ -15,11 +15,11 @@ The cases that were used for the project consisted of two types of cases. The tw
 
 The test cases were:
 
-| Case name/number   | Normal fall                                               |   |
-|--------------------|-----------------------------------------------------------|---|
-| Type of fall       | Forward, broken                                           |   |
-| Additional details | #F1: Faint fall forward, flexed knees with knee flexioned |   |
-| Expected result    | Fall detected, alarm triggered, deactivation screen view  |   |
+| Case name/number   | Normal fall                                               |   
+|--------------------|-----------------------------------------------------------|
+| Type of fall       | Forward, broken                                           |   
+| Additional details | #F1: Faint fall forward, flexed knees with knee flexioned |  
+| Expected result    | Fall detected, alarm triggered, deactivation screen view  | 
 
 
 ### 5.2.2 Test results
