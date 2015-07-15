@@ -149,14 +149,18 @@ The test cases were:
 
 
 ### 5.2.2 Test results
-There were performed 3 attempts for each test case. They were done as can be seen in the video section, by a 22 year old male with a height of 185 cm, mass of 75kg. 
 
-The test results showed that the system had a success rate of over 70% for the performed tests.
+Currently we have run the tests with 3 different subjects with ages/weights/heights as below
 
-|                  | Fall cases | ADLs |
+| Age              | Weight  (kg)   | Height |
 |------------------|------------|------|
-| Success rate (%) | 73.3       | 75   |
-| Fail rate (%)    | 26.7       | 25   |
+| 22 | 75       | 185   |
+| 26    | 80       | 185   |
+| 32    | 63       | 170   |
+
+Each one of them performed 3 attempts for each test case. The falls and adls were done as illustrated in the video section.
+
+The sensor data for the tests has been recorded for the 2 last subjects and can be found in the directory fallData
 
 ### 5.2.3 Analysis and graphs
 
