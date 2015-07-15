@@ -160,7 +160,7 @@ Currently we have run the tests with 3 different subjects with ages/weights/heig
 
 Each one of them performed 3 attempts for each test case. The falls and adls were done as illustrated in the video section.
 
-The sensor data for the tests has been recorded for the 2 last subjects and can be found in the directory fallData
+The sensor data for the tests has been recorded for the 2 last subjects and can be found in the directory [fallData](https://github.com/SINTEF-SIT/project_gravity/tree/master/fallData)
 
 ### 5.2.3 Analysis and graphs
 
